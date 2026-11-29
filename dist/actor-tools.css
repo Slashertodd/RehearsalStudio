@@ -1,0 +1,15 @@
+#rsActorDialog{width:min(740px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #a7bfa9;border-radius:20px;background:#f7f8f2;color:#264535;box-shadow:0 16px 60px #173e2d55;overflow:auto}
+#rsActorDialog::backdrop{background:#10281fd9}
+.rs-actor-panel{padding:clamp(16px,4vw,28px);display:grid;gap:16px}.rs-actor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.rs-actor-heading h2{font-size:1.4rem;margin:0}.rs-actor-heading button{max-width:48%;font-size:.9rem}
+#rsActorBody{display:grid;gap:16px}#rsActorBody label{display:grid;gap:7px;font-weight:650;font-size:1rem}#rsActorBody :is(input,textarea,select){box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:1rem;padding:12px;border:1px solid #a7bfa9;border-radius:10px;background:#fff;color:#264535}#rsActorBody textarea{resize:vertical;line-height:1.5}#rsActorScript{font-weight:650;margin:0;overflow-wrap:anywhere}#rsActorMessage{font-size:.9rem;min-height:1.5em;margin:0}.rs-actor-actions{display:flex;gap:10px;flex-wrap:wrap}.rs-actor-actions button{flex:1;min-height:48px}
+html body .rs-countdown{background:#e3eddf!important;border:1px solid #a7bfa9!important;border-radius:14px;padding:14px;font-size:1rem;color:#264535!important;margin:0;overflow-wrap:anywhere}
+#rsSectionBar,#rsSectionEndActions,#rsPerformanceBar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;font-size:.95rem}#rsSectionBar span{flex:1;min-width:140px;text-align:center}#rsSectionEndActions button{min-height:48px;flex:1}#rsSectionEndActions{width:min(1100px,100%)}
+#rsSectionBar[hidden],#rsSectionEndActions[hidden],#rsPerformanceBar[hidden],#rsHomeCountdown[hidden]{display:none!important}
+body.rs-performance-hidden .app-title-header,body.rs-performance-hidden .progress{display:none!important}
+html body #rehearsalScreen.rs-controls-hidden :is(.rehearsal-top,.foot,#progressText,#rsSectionBar,#rsPracticeStatus,.notes,.studio-stage-actions,#rsSectionEndActions,#partnerStatus,#cuePanel,#llListenControls,#llAiPlayback),html body #rehearsalScreen.rs-controls-hidden #card :is(button,.hint){display:none!important}
+html body #rehearsalScreen.rs-controls-hidden .stage{min-height:85dvh;padding:12px}html body #rehearsalScreen.rs-controls-hidden #card{padding:24px!important;min-height:80dvh;cursor:pointer}
+#rsSectionOptions{min-height:72px!important;width:100%;display:grid;gap:6px;text-align:left}#rsSectionOptions small{font-size:.9rem}
+
+#rsPerformanceTop{display:none}
+html body #rehearsalScreen.rs-controls-hidden #card{padding-top:72px!important}
+html body #rehearsalScreen.rs-controls-hidden #rsPerformanceTop{display:flex;position:absolute;top:0;left:0;right:0;min-height:56px;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box;font-size:.875rem;font-weight:500;line-height:1.3;color:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;z-index:5}
