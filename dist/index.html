@@ -2039,7 +2039,7 @@ screen.innerHTML=`
  <div class="st-camera" id="stFrame"><video id="stPreview" autoplay muted playsinline class="mirror" aria-label="Live camera preview"></video><div id="stPrompt" class="st-prompt top"><div id="stSpeaker" class="st-speaker"></div><div id="stWords" class="st-words"></div><div id="stCue" class="st-cue"></div></div></div>
  <div id="stStatus" class="st-status" role="status">Select Start camera to begin.</div>
  <div class="st-nav-row"><button type="button" id="stFirst" class="st-nav" aria-label="Reset timer and return to first line">⏮ Reset</button><button type="button" id="stPrev" class="st-nav" aria-label="Previous line">◀ Previous</button><button type="button" id="stNext" class="st-nav" aria-label="Next line">Next ▶</button></div>
- <div class="st-bottom-bar"><button type="button" id="stCamera" aria-label="Start camera">📷 Camera</button><button type="button" id="stRecord" class="st-rec">● Record</button><button type="button" id="stStop" disabled>■ Stop</button><button type="button" id="stSettingsBtn" aria-expanded="false">⚙ Adjust</button></div>
+ <div class="st-bottom-bar"><button type="button" id="stCamera" aria-label="Start camera">📷 Camera</button><button type="button" id="stRecord" class="st-rec">● Record</button><button type="button" id="stReview">▶ Review</button><button type="button" id="stSettingsBtn" aria-expanded="false">⚙ Adjust</button></div>
  <div id="stAdjustPanel" class="st-adjust-panel" role="dialog" aria-modal="true" aria-label="Self-tape adjustments" hidden>${tapeBrand}<div class="st-adjust-header"><h2>⚙ Self-Tape Adjustments</h2><button type="button" id="stAdjustClose">✕ Done</button></div><div class="st-adjust-body"><div class="st-adjust-quick"><button type="button" id="stAdjustLandscape">↻ Landscape</button><button type="button" id="stAdjustFullscreen">⛶ Full screen</button><button type="button" id="stFlip">↺ Flip camera</button><button type="button" id="stTextBtn" aria-pressed="true">▤ Lines on</button><button type="button" id="stTakesBtn" aria-expanded="false">▶ Review takes</button></div>
  <div class="st-settings">
   <label>Studio mode <select id="stMode"><option value="record">Record video</option><option value="practice">Rehearse only (no recording)</option></select></label>
@@ -2101,11 +2101,42 @@ $('stFullscreen').onclick=toggleTapeFullscreen;
 $('stAdjustFullscreen').onclick=toggleTapeFullscreen;
 document.addEventListener('fullscreenchange',updateScreenMode);
 
-$('stTakesBtn').onclick=()=>{screen.classList.toggle('st-show-takes');$('stTakesBtn').setAttribute('aria-expanded',String(screen.classList.contains('st-show-takes')));if(screen.classList.contains('st-show-takes'))$('stTakes').scrollIntoView({block:'nearest'})};
+const reviewPanel=document.createElement('section');
+reviewPanel.id='stReviewPanel';reviewPanel.hidden=true;
+reviewPanel.setAttribute('aria-label','Review videos');
+reviewPanel.innerHTML=`${tapeBrand}<div class="st-review-head"><h2 tabindex="-1" id="stReviewTitle">Review videos</h2><button type="button" id="stReviewBack">Back to Self-Tape Studio</button></div><p>Play your takes below, or choose Save video to keep a copy. Unsaved videos are lost when you refresh or close this page.</p><p id="stReviewEmpty">No videos recorded yet. Record a take in Self-Tape Studio, then tap Review.</p><div id="stReviewList"></div>`;
+screen.appendChild(reviewPanel);
+$('stReviewList').appendChild($('stTakes'));
+function closeReview(){
+ reviewPanel.querySelectorAll('video').forEach(video=>video.pause());
+ reviewPanel.hidden=true;screen.classList.remove('st-review-open');
+ $('stReview').focus();
+}
+function openReview(){
+ if(recording||practising||stStopping)return;
+ setAdjust(false);stopVoice('Paused for video review');clearAuto();
+ $('stReviewEmpty').hidden=takes.length>0;
+ reviewPanel.hidden=false;screen.classList.add('st-review-open');
+ $('stReviewTitle').focus();
+}
+$('stReview').onclick=openReview;
+$('stTakesBtn').onclick=openReview;
+$('stReviewBack').onclick=()=>{closeReview();if($('stVoiceEnable').checked)beginVoice();scheduleAuto()};
+
 $('stTextBtn').onclick=()=>{const hidden=$('stPrompt').hidden=!$('stPrompt').hidden;$('stTextBtn').textContent=hidden?'▤ Lines off':'▤ Lines on';$('stTextBtn').setAttribute('aria-pressed',String(!hidden))};
 $('stMinimal').onchange=()=>{$('stPrompt').classList.toggle('st-minimal',$('stMinimal').checked);fitSelfTapePrompt()};
 
 let stream=null,recorder=null,chunks=[],position=0,indices=[],autoTimer=null,clockTimer=null,recordStart=0,facing='user',takes=[],takeNumber=0,recording=false,practising=false;
+let stStopping=false;
+function syncRecordControl(){
+ const active=recording||practising;
+ $('stRecord').textContent=stStopping?'Stopping…':active?'■ Stop':$('stMode').value==='practice'?'▶ Practice':'● Record';
+ $('stRecord').setAttribute('aria-label',active?'Stop '+(practising?'practice':'recording'):$('stMode').value==='practice'?'Start timed rehearsal':'Record video');
+ $('stRecord').setAttribute('aria-pressed',String(active));
+ $('stRecord').disabled=stStopping||(!active&&$('stMode').value!=='practice'&&(!stream||!stream.active));
+ $('stReview').disabled=active||stStopping;
+ $('stTakesBtn').disabled=active||stStopping;
+}
 let voiceRecognition=null,voiceWanted=false,voiceRestartTimer=null,voicePauseTimer=null,voiceLastSpeech=0,voiceBest=0,voiceTranscript='',voiceGeneration=0,voiceErrors=0;
 const status=msg=>{$('stStatus').textContent=msg};
 function sceneLines(){return Array.isArray(cards)?cards:[]}
@@ -2272,14 +2303,14 @@ async function startCamera(){
  }catch(e){stopTracks();status('Camera failed: '+(e.name||'Error')+' — '+(e.message||'Check Chrome camera/microphone permissions and HTTPS.'))}
  finally{$('stCamera').disabled=false}
 }
-function stopRecord(){if(practising){stopPractice();return}if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}else if(recording)finishRecord();$('stStop').disabled=true}
-function finishRecord(){recording=false;$('stMode').disabled=false;screen.classList.remove('st-recording');screen.classList.add('st-show-takes');$('stTakesBtn').setAttribute('aria-expanded','true');stopClock();$('stRecord').disabled=false;$('stStop').disabled=true;$('stFlip').disabled=false;$('stCamera').disabled=false;$('stClock').textContent='Ready'}
+function stopRecord(){if(practising){stopPractice();return}if(recorder&&recorder.state!=='inactive'){try{stStopping=true;recorder.stop()}catch{stStopping=false;finishRecord()}}else if(recording)finishRecord();syncRecordControl()}
+function finishRecord(){recording=false;stStopping=false;$('stMode').disabled=false;screen.classList.remove('st-recording');screen.classList.add('st-show-takes');$('stTakesBtn').setAttribute('aria-expanded','true');stopClock();$('stRecord').disabled=false;syncRecordControl();$('stFlip').disabled=false;$('stCamera').disabled=false;$('stClock').textContent='Ready'}
 function record(){if($('stMode').value==='practice'){startPractice();return}if(recording)return;if(!stream||!stream.active){status('Start the camera first.');return}if(typeof MediaRecorder==='undefined'){status('This browser does not support video recording.');return}
 chunks=[];let mime=supportedType();try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){status('Video recording could not start: '+e.message);return}
 recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
 recorder.onerror=e=>{status('Recording error. '+(e.error?.message||''));finishRecord()};
-recorder.onstop=()=>{const data=chunks.slice();chunks=[];const blob=new Blob(data,{type:recorder.mimeType||mime||'video/webm'});finishRecord();if(!blob.size){status('No video was captured. Please try again.');return}const url=URL.createObjectURL(blob),extension=blob.type.includes('mp4')?'mp4':'webm';const stamp=new Date().toISOString().replace(/[:.]/g,'-');const filename=`Lines-Learner-Self-Tape-${stamp}.${extension}`;takes.push({url,filename});const row=document.createElement('div');row.className='st-take';const label=document.createElement('span');label.textContent=`Take ${++takeNumber} · ${(blob.size/1048576).toFixed(1)} MB `;const playback=document.createElement('video');playback.controls=true;playback.playsInline=true;playback.preload='metadata';playback.src=url;playback.style.cssText='width:min(260px,80vw);max-height:120px;vertical-align:middle;margin:5px';const link=document.createElement('a');link.href=url;link.download=filename;link.textContent='⬇ Save video';row.append(label,playback,link);$('stTakes').prepend(row);status('Take ready. Tap Save video to keep it; recordings are not stored in your script library.');};
-try{recorder.start(1000);recording=true;$('stMode').disabled=true;screen.classList.add('st-recording');screen.classList.remove('st-show-settings','st-show-takes');recordStart=Date.now();clock();clockTimer=setInterval(clock,500);$('stRecord').disabled=true;$('stStop').disabled=false;$('stFlip').disabled=true;$('stCamera').disabled=true;status('Recording video and microphone audio. The teleprompter will NOT appear in the saved video.')}catch(e){finishRecord();status('Recording failed: '+e.message)}
+recorder.onstop=()=>{const data=chunks.slice();chunks=[];const blob=new Blob(data,{type:recorder.mimeType||mime||'video/webm'});finishRecord();if(!blob.size){status('No video was captured. Please try again.');return}const url=URL.createObjectURL(blob),extension=blob.type.includes('mp4')?'mp4':'webm';const stamp=new Date().toISOString().replace(/[:.]/g,'-');const filename=`Lines-Learner-Self-Tape-${stamp}.${extension}`;takes.push({url,filename});const row=document.createElement('div');row.className='st-take';const label=document.createElement('span');label.textContent=`Take ${++takeNumber} · ${(blob.size/1048576).toFixed(1)} MB `;const playback=document.createElement('video');playback.controls=true;playback.playsInline=true;playback.preload='metadata';playback.src=url;playback.style.cssText='width:min(260px,80vw);max-height:120px;vertical-align:middle;margin:5px';const link=document.createElement('a');link.href=url;link.download=filename;link.textContent='⬇ Save video';row.append(label,playback,link);$('stTakes').prepend(row);status('Take ready. Tap Review to watch or save your video.');};
+try{recorder.start(1000);recording=true;$('stMode').disabled=true;screen.classList.add('st-recording');screen.classList.remove('st-show-settings','st-show-takes');recordStart=Date.now();clock();clockTimer=setInterval(clock,500);$('stRecord').disabled=true;syncRecordControl();$('stFlip').disabled=true;$('stCamera').disabled=true;status('Recording video and microphone audio. The teleprompter will NOT appear in the saved video.')}catch(e){finishRecord();status('Recording failed: '+e.message)}
 }
 // Rehearsal-only session: no MediaRecorder instance or recording blob is created.
 function setStudioMode(){
@@ -2287,9 +2318,8 @@ function setStudioMode(){
  $('stRecord').textContent=practice?'▶ Practice':'● Record';
  $('stRecord').setAttribute('aria-label',practice?'Start timed rehearsal (no recording)':'Record video');
  $('stRecord').classList.toggle('st-rec',!practice);
- $('stStop').textContent='■ Stop';
  $('stRecord').disabled=recording||practising||(!practice&&(!stream||!stream.active));
- $('stStop').disabled=!recording&&!practising;
+ syncRecordControl();
  $('stClock').textContent=practising?'⏱ PRACTICE':recording?$('stClock').textContent:'Ready';
  if(!recording&&!practising)status(practice?'Rehearsal-only mode: no video will be recorded. Tap Practice to start the timer; camera preview is optional.':'Recording mode selected. Start the camera, then press Record.');
 }
@@ -2297,7 +2327,7 @@ function startPractice(){
  if(recording||practising)return;
  practising=true;recordStart=Date.now();
  screen.classList.add('st-practising');
- $('stRecord').disabled=true;$('stStop').disabled=false;$('stMode').disabled=true;
+ $('stRecord').disabled=true;syncRecordControl();$('stMode').disabled=true;
  clock();stopClock();clockTimer=setInterval(clock,500);
  // Restart from the first card for repeatable timing runs.
  position=0;draw();resetVoiceMatch();scheduleAuto();
@@ -2308,18 +2338,18 @@ function stopPractice(){
  if(!practising)return;
  const elapsed=Math.floor((Date.now()-recordStart)/1000);
  practising=false;stopClock();clearAuto();if($('stVoiceEnable').checked)stopVoice('Practice stopped.');screen.classList.remove('st-practising');
- $('stMode').disabled=false;$('stRecord').disabled=false;$('stStop').disabled=true;
+ $('stMode').disabled=false;$('stRecord').disabled=false;syncRecordControl();
  $('stClock').textContent='⏱ '+String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
  status('Practice complete: '+Math.floor(elapsed/60)+'m '+String(elapsed%60).padStart(2,'0')+'s. No video recorded. Tap Practice to try again.');
 }
 $('stMode').onchange=setStudioMode;
-function close(){stopPractice();stopVoice('Off');if(stOwnFullscreen&&document.fullscreenElement===screen){document.exitFullscreen().catch(()=>{});stOwnFullscreen=false;}setAdjust(false);screen.classList.remove('st-show-settings','st-show-takes','st-recording');clearAuto();stopRecord();stopTracks();screen.hidden=true;status('Camera stopped.');}
+function close(){closeReview();stopPractice();stopVoice('Off');if(stOwnFullscreen&&document.fullscreenElement===screen){document.exitFullscreen().catch(()=>{});stOwnFullscreen=false;}setAdjust(false);screen.classList.remove('st-show-settings','st-show-takes','st-recording');clearAuto();stopRecord();stopTracks();screen.hidden=true;status('Camera stopped.');}
 $('stOpen').onclick=()=>{setAdjust(false);if(typeof stopReadAll==='function')stopReadAll();if(typeof stopPartner==='function')stopPartner();screen.hidden=false;updateScreenMode();if($('stVoiceEnable').checked)beginVoice();$('stRecord').disabled=true;setIndices();scheduleAuto();setStudioMode();};
 $('stBack').onclick=close;
 $('stCamera').onclick=startCamera;
 $('stPreview').addEventListener('error',()=>status('Camera preview error: '+($('stPreview').error?.message||'unknown playback error')));
 $('stFlip').onclick=async()=>{facing=facing==='user'?'environment':'user';$('stMirror').checked=facing==='user';$('stPreview').classList.toggle('mirror',$('stMirror').checked);await startCamera()};
-$('stRecord').onclick=record;$('stStop').onclick=stopRecord;
+$('stRecord').onclick=()=>{if(stStopping)return;if(recording||practising)stopRecord();else record()};
 $('stFirst').onclick=()=>{
  // Reset is a fresh starting point, not a new recording take.
  if(recording){status('Stop the recording before resetting. This keeps the recorded take and its timer accurate.');return;}
@@ -4439,4 +4469,17 @@ html body #setupScreen #viewMode[hidden]{display:none!important}
  else showStudio();
 })();
 </script>
+<style id="rs-video-review">
+#selfTapeScreen #stReviewPanel[hidden]{display:none!important}
+#selfTapeScreen.st-review-open > :not(#stReviewPanel){display:none!important}
+#selfTapeScreen #stReviewPanel{flex:1;min-height:0;overflow:auto;padding:12px;color:inherit}
+#stReviewPanel .st-review-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#stReviewPanel h2{font-size:1.5rem}
+#stReviewPanel p{font-size:1rem;line-height:1.5}
+#selfTapeScreen #stReviewPanel .st-takes{display:flex!important;flex-direction:column;max-height:none;overflow:visible;gap:18px;padding:0}
+#stReviewPanel .st-take{display:flex;flex-direction:column;align-items:stretch;padding:14px;border:1px solid #718aa5;border-radius:14px;font-size:1rem}
+#selfTapeScreen #stReviewPanel .st-take video{width:100%!important;max-height:55dvh!important;margin:10px 0!important;background:#070d15;border-radius:10px}
+#selfTapeScreen #stReviewPanel .st-take a{display:block;padding:12px 16px;border-radius:10px;background:#526c8b;color:white!important;text-align:center;font-size:1rem;text-decoration:none}
+#selfTapeScreen #stReviewPanel button{font-size:1rem;min-height:44px}
+</style>
 </body></html>
