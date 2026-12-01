@@ -1,0 +1,13 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const source=fs.readFileSync('index.html','utf8');
+const start=source.indexOf('const directorGroups='),end=source.indexOf('\nconst directorPanel=',start);
+assert(start>=0&&end>start);
+const {directorGroups,directors,nextDirectorPrompt}=new Function(source.slice(start,end)+'\nreturn {directorGroups,directors,nextDirectorPrompt};')();
+assert.equal(Object.keys(directorGroups).length,7);Object.values(directorGroups).forEach(items=>assert.equal(items.length,10));
+assert.equal(directors.length,70);assert.equal(new Set(directors).size,70);
+const sequence=Array.from({length:140},()=>nextDirectorPrompt());
+assert.equal(new Set(sequence.slice(0,70)).size,70);assert.equal(new Set(sequence.slice(70)).size,70);
+sequence.forEach((prompt,i)=>{if(i)assert.notEqual(prompt,sequence[i-1]);});
+const current=nextDirectorPrompt();assert.notEqual(nextDirectorPrompt(current),current);
+assert(source.includes("document.createElement('optgroup')"));
+console.log('70 prompts, seven categories, grouped choices and shuffled surprise cycles checked.');
