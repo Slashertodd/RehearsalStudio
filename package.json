@@ -1,7 +1,7 @@
 {
   "name": "lines-learner",
   "private": true,
-  "version": "12.18.1",
+  "version": "12.18.2",
   "type": "module",
   "dependencies": {
     "@netlify/blobs": "^9.1.2"

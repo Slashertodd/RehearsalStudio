@@ -116,7 +116,7 @@ function init(){
  }
  const saved=$('llSavedScriptsList');if(saved)new MutationObserver(refreshCountdown).observe(saved,{childList:true,subtree:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCountdown();});setInterval(refreshCountdown,60000);
- const learning=$('ll-v12-learning');const tile=document.createElement('button');tile.type='button';tile.className='ll-v12-tile';tile.id='rsSectionOptions';tile.innerHTML='<strong>Practise a section</strong><small>Choose a passage to repeat</small>';tile.onclick=()=>open('section');(learning?.querySelector('.ll-rehearsal-tiles')||learning)?.append(tile);
+ const learning=$('ll-v12-learning');const tile=document.createElement('button');tile.type='button';tile.className='ll-v12-tile ll-rehearsal-tile';tile.id='rsSectionOptions';tile.innerHTML='<strong>Practise a section</strong><small>Repeat a chosen passage</small>';tile.onclick=()=>open('section');(learning?.querySelector('.ll-rehearsal-tiles')||learning)?.append(tile);
  render();refreshCountdown();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
