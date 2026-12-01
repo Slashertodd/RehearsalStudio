@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const w={};vm.runInNewContext(fs.readFileSync('script-revisions.js','utf8'),{window:w});const {compare,update}=w.rsRevisions;
+let id=0;const nextId=()=>`new-${++id}`;
+const source={id:'scene',title:'Test',cards:[{id:'a',character:'MARK',line:'Hello.',beat:'Listen'},{id:'b',character:'LOUISA',line:'Good morning.',sub:'Trust me'},{id:'c',character:'MARK',line:'Goodbye.'}],learnt:[0,1,2],practiceCounts:{1:3},accuracy:{0:.9},challenges:{0:{challenge:'Whisper'}},actorTools:{auditionDate:'2027-01-01'},directorMode:'planned',directorPrompt:'Persuade',selectedRole:'MARK'};
+const fresh=[{character:'MARK',line:'Hello.'},{character:'LOUISA',line:'Good evening.'},{character:'MARK',line:'A new speech.'},{character:'MARK',line:'Goodbye.'}];
+const before=JSON.stringify(source),r=update(source,fresh,nextId).script;
+assert.equal(JSON.stringify(source),before,'Source must not be mutated');assert.equal(r.cards[0].id,'a');assert.equal(r.cards[0].beat,'Listen');assert.equal(r.cards[1].sub,'Trust me');assert.equal(r.cards[1].notesNeedReview,true);assert.deepEqual(Array.from(r.learnt),[0,3]);assert.equal(r.practiceCounts[1],1);assert.equal(r.practiceCounts[2],1);assert.equal(r.accuracy[0],.9);assert.equal(r.actorTools.auditionDate,'2027-01-01');assert.equal(JSON.stringify(r.previousVersion.script),before);
+assert.equal(r.previousVersion.script.previousVersion,undefined);assert.equal(update(r,fresh,nextId).script.previousVersion.script.previousVersion,undefined);
+const reordered=update(source,[source.cards[2],source.cards[0],source.cards[1]],nextId).script;assert.deepEqual(Array.from(reordered.learnt),[0,1,2]);assert.equal(reordered.cards[0].id,'c');
+const duplicate=compare([{character:'A',line:'Yes.'},{character:'A',line:'Yes.'}],[{character:'A',line:'Yes.'}]);assert.equal(duplicate.rows[0].oldIndex,0);assert.equal(duplicate.removed[0].oldIndex,1);
+const renamed=update(source,[{character:'OTHER',line:'Hello.'}],nextId).script;assert.equal(renamed.learnt.length,0);assert.equal(renamed.selectedRole,'OTHER');assert.equal(new Set(r.cards.map(c=>c.id)).size,r.cards.length);
+console.log('Revision checks passed: matching, revised notes, progress remapping, repeats, reordering, source preservation and one-level restore.');
