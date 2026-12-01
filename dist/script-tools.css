@@ -1,0 +1,21 @@
+html body .rs-script-direct-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+html body .rs-script-direct-actions button{font:inherit;min-height:44px;padding:7px 12px;border:1px solid #b7c9b9;border-radius:10px;background:#fff;color:#264535}
+html body .rs-script-direct-actions .ll-delete-script{color:#8b2935!important;border-color:#d4a6ac!important;background:#fff5f5!important}
+html body .rs-tool-dialog{box-sizing:border-box;width:min(94vw,760px);max-height:90dvh;overflow:auto;border:1px solid #b8c8b7;border-radius:18px;padding:22px;background:#f6f8f1;color:#203c2c;font-size:1rem;line-height:1.5}
+html body .rs-tool-dialog::backdrop{background:#102319b3}
+html body .rs-tool-dialog h2{font-size:1.4rem;margin-top:0;color:#203c2c}
+html body .rs-tool-dialog h3{font-size:1rem;color:#203c2c}
+html body .rs-tool-dialog p{color:#304e3d;white-space:pre-wrap;overflow-wrap:anywhere}
+html body .rs-tool-dialog label{display:grid;gap:6px;margin:14px 0;color:#203c2c}
+html body .rs-tool-dialog input,html body .rs-tool-dialog select,html body .rs-tool-dialog textarea{box-sizing:border-box;width:100%;padding:10px;min-height:44px;border:1px solid #afc3b2;border-radius:9px;background:#fff;color:#203c2c;font:inherit}
+html body .rs-tool-dialog [hidden]{display:none!important}
+html body .rs-tool-actions{position:sticky;bottom:-22px;display:flex;gap:10px;flex-wrap:wrap;padding:14px 0;background:#f6f8f1}
+html body .rs-tool-dialog button{min-height:44px;padding:10px 14px;font:inherit;border:1px solid #b4c7b6;border-radius:10px;color:#264535;background:#fff}
+html body .rs-tool-dialog button.primary{background:#235740;color:#fff;border-color:#235740}
+html body .rs-revision-row{padding:12px;border:1px solid #cbd6c8;border-radius:10px;background:#fff;margin:10px 0}
+html body .rs-revision-summary,html body .rs-revision-banner{padding:12px;border:1px solid #b3c5ad;border-radius:10px;background:#e7efdf;color:#264535;font-size:1rem}
+html body #rsDirectorPrompt{box-sizing:border-box;width:min(100%,760px);margin:10px auto;padding:14px 18px;border:1px solid #bcacd9;border-radius:14px;background:#eee7fb;color:#382655;text-align:left;font-size:1rem}
+html body #rsDirectorPrompt p{margin:6px 0;color:#382655;line-height:1.5}
+html body #rsDirectorPrompt button{min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid #ad98c9;background:#fff;color:#382655;font:inherit}
+html body #rsDirectorPrompt[hidden]{display:none!important}
+html body .rs-tool-dialog :focus-visible{outline:3px solid #6b8658;outline-offset:3px}
