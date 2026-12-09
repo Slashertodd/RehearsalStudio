@@ -1939,7 +1939,7 @@ function renderSavedScripts(){
   row.rsScriptTitle=script.title;
   const addOption=(label,handler,danger=false)=>{
    const button=el('button',{type:'button',class:'rs-feature-tile'+(danger?' rs-danger':'')});
-   const icons={'Scene Analysis · Four Ws':'◈','Export to Word':'↓','Add AI notes':'✨','Edit script':'✎','Edit acting notes':'✎','Delete script':'×','Audition countdown':'◷','Character notebook':'✎',"Director’s Challenge":'🎭','Update script':'↻','Restore previous version':'↶'};
+   const icons={'Scene Analysis · Four Ws':'◈','Export to Word':'↓','Add AI notes':'✨','Edit script':'✎','Edit acting notes':'✎','Delete script':'×','Audition countdown':'◷','Character notebook':'✎','Character Hot Seat':'💬',"Director’s Challenge":'🎭','Update script':'↻','Restore previous version':'↶'};
    const icon=el('span',{class:'ll-v12-icon','aria-hidden':'true'},icons[label]);
    button.append(icon,el('strong',{},label));
    button.onclick=handler;menu.appendChild(button);
@@ -1949,6 +1949,7 @@ function renderSavedScripts(){
   if(script.previousVersion)addOption('Restore previous version',()=>window.rsScriptUpdates.restore(script.id));
   addOption('Audition countdown',()=>{if(ensureActive())window.rsOpenTool?.('audition')});
   addOption('Character notebook',()=>{if(ensureActive())window.rsOpenTool?.('notebook')});
+  addOption('Character Hot Seat',()=>{if(ensureActive())window.rsOpenHotSeat?.()});
   const ai=el('button',{type:'button',class:'ll-script-ai'},'✨ Add AI notes');
   const aiStatus=el('small',{class:'ll-script-ai-status',role:'status'});
   ai.onclick=async()=>{
@@ -3121,6 +3122,7 @@ function init(){
  dashboard.querySelector('.studio-wordmark').prepend(document.getElementById('studio-masks-template').content.cloneNode(true));
  const homeHelp=document.createElement('button');homeHelp.type='button';homeHelp.className='ll-v12-help-btn ll-v12-home-help';homeHelp.textContent='?';homeHelp.title='Getting Started';homeHelp.setAttribute('aria-label','Getting Started help');homeHelp.onclick=()=>showHelp('home');dashboard.querySelector('.studio-wordmark').append(homeHelp);
  const homeTips=[
+  ['Character Hot Seat', 'Answer an AI interviewer as your character, one question at a time. Open Character Hot Seat in Script Studio, then keep useful answers in that character’s notebook as acting choices.'],
   ['Director’s Challenge', 'Explore intention and delivery with a chosen prompt, your own challenge or surprise prompts. Open Director’s Challenge in Script Studio or Rehearsal Options.'],
   ['Update a revised script', 'Choose Update script on the Scripts page. Review changed, added and removed lines before accepting. Unchanged lines keep their notes and progress, and you can restore one previous version from Script Studio.'],
   ['First-letter rehearsal', 'Test your memory with one initial per word. Choose First letters in Rehearsal Options, then Learning tools. Press and hold a card to reveal the full line.'],
@@ -3146,7 +3148,7 @@ function init(){
   if(lastHomeTip>=0&&next>=lastHomeTip)next++;
   lastHomeTip=next;[tipTitle.textContent,tipText.textContent]=homeTips[next];
  }
- const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.19.0';dashboard.append(versionFooter);
+ const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.20.0';dashboard.append(versionFooter);
  const importHome=document.getElementById('importBtn');
  importHome.type='button';importHome.className='ll-v12-import-home rs-feature-tile';
  importHome.innerHTML='<span aria-hidden="true">＋</span><strong>Import Script</strong><small>Add a new script to your library</small>';
@@ -4983,4 +4985,5 @@ html body #ll-v12-shell .ll-rehearsal-tiles>.ll-rehearsal-tile:last-child:nth-ch
 </style>
 <link rel="stylesheet" href="card-editor.css"><script src="card-edits.js"></script><script src="card-editor.js"></script>
 <link rel="stylesheet" href="scene-partner.css"><script src="scene-partner-core.js"></script><script src="scene-partner.js"></script>
+<link rel="stylesheet" href="character-hot-seat.css"><script src="character-hot-seat.js"></script>
 </body></html>
