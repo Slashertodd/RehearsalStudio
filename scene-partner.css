@@ -1,0 +1,32 @@
+#rsScenePartner{color:#302645;font-size:1rem;max-width:850px;margin-inline:auto}
+#rsScenePartner[hidden],#rsScenePartner [hidden]{display:none!important}
+#rsScenePartner p{line-height:1.5}
+#rsScenePartner .rs-partner-script{font-weight:700;margin:0 0 10px;overflow-wrap:anywhere;color:#66548d}
+#rsScenePartner .rs-partner-intro{margin:0 0 16px}
+#rsScenePartner .rs-partner-field{display:grid;gap:6px;font-weight:650;min-width:0}
+#rsScenePartner select{width:100%;min-width:0;min-height:46px;padding:10px 35px 10px 12px;font:inherit;color:#302645;background:#fff;border:1px solid #baadd5;border-radius:10px}
+#rsScenePartner .rs-partner-small{font-size:.875rem;color:#615775;margin:10px 0;line-height:1.45}
+#rsScenePartner .rs-partner-options{border:1px solid #d5c8e9;border-radius:12px;margin:14px 0;background:#f6f2ff;padding:12px 14px}
+#rsScenePartner summary{cursor:pointer;font-weight:700;min-height:28px;line-height:28px}
+#rsScenePartner .rs-partner-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:14px}
+#rsScenePartner .rs-partner-fields>p,#rsScenePartner .rs-partner-check{grid-column:1/-1}
+#rsScenePartner .rs-partner-check{display:flex;align-items:center;gap:10px;min-height:36px}
+#rsScenePartner input[type=checkbox]{width:21px;height:21px;accent-color:#7760b6}
+#rsScenePartner button{min-height:46px;font-size:1rem!important;padding:10px 14px!important;white-space:normal;touch-action:manipulation}
+#rsScenePartner #rsPartnerLaunch{width:100%;margin-top:12px}
+#rsScenePartner .rs-partner-session-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;color:#66548d}
+#rsScenePartner #rsPartnerCount{font-size:.875rem;white-space:nowrap}
+#rsScenePartner .rs-partner-card{background:#fff;border:1px solid #d2c3e9;border-radius:18px;padding:clamp(16px,4vw,32px);min-height:150px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 28px #4430610d}
+#rsScenePartner .rs-partner-card.rs-partner-your-turn{background:#f4edff;border-color:#a48acb}
+#rsScenePartner #rsPartnerSpeaker{font-size:.875rem;font-weight:750;letter-spacing:.04em;margin:0 0 10px;color:#7655a3}
+#rsScenePartner #rsPartnerLine{font-family:var(--dialogue-font,inherit);font-size:clamp(1.25rem,4.8vw,2rem);line-height:1.4;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#rsScenePartner #rsPartnerStatus{min-height:3em;font-size:.9375rem;margin:12px 0;color:#58466e}
+#rsScenePartner .rs-partner-cue{border-left:3px solid #c7b5e6;padding:5px 12px;color:#6a5c7e;font-size:.875rem;max-height:100px;overflow:auto}
+#rsScenePartner .rs-partner-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#rsScenePartner .rs-partner-secondary{display:flex;gap:9px;margin:10px 0}
+#rsScenePartner .rs-partner-secondary>button{flex:1;font-size:.875rem!important}
+#rsScenePartner #rsPartnerComplete{padding:22px 0;text-align:center}
+#rsScenePartner #rsPartnerComplete button{margin:6px}
+#rsScenePartner #rsPartnerSetupStatus{color:#704366;margin:8px 0}
+@media(max-width:420px){#rsScenePartner .rs-partner-fields{grid-template-columns:minmax(0,1fr)}#rsScenePartner .rs-partner-card{padding:18px;min-height:130px}}
+@media(min-width:650px){#rsScenePartner .rs-partner-controls{grid-template-columns:repeat(4,minmax(0,1fr))}}
