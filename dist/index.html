@@ -1709,6 +1709,7 @@ function saveDB(next=db,notify=true){
 function scene(){return db.scenes.find(s=>s.id===currentId)}
 window.rsScriptTools={
  current:()=>scene(),
+ position:()=>order[pos]??0,
  saveTools(tools){const next={...db,scenes:withCurrentScript().map(s=>s.id===currentId?{...s,actorTools:tools}:s)};if(!saveDB(next))return false;db=next;renderSavedScripts();document.dispatchEvent(new Event('rs-tools-saved'));return true;}
 };
 // Save a rehearsal edit as one library write before changing any live card state.
@@ -1939,7 +1940,7 @@ function renderSavedScripts(){
   row.rsScriptTitle=script.title;
   const addOption=(label,handler,danger=false)=>{
    const button=el('button',{type:'button',class:'rs-feature-tile'+(danger?' rs-danger':'')});
-   const icons={'Scene Analysis · Four Ws':'◈','Export to Word':'↓','Add AI notes':'✨','Edit script':'✎','Edit acting notes':'✎','Delete script':'×','Audition countdown':'◷','Character notebook':'✎','Character Hot Seat':'💬',"Director’s Challenge":'🎭','Update script':'↻','Restore previous version':'↶'};
+   const icons={'Scene Analysis · Four Ws':'◈','Export to Word':'↓','Add AI notes':'✨','Edit script':'✎','Edit acting notes':'✎','Delete script':'×','Audition countdown':'◷','Character notebook':'✎','Character Hot Seat':'💬','Line Stitch':'🧵',"Director’s Challenge":'🎭','Update script':'↻','Restore previous version':'↶'};
    const icon=el('span',{class:'ll-v12-icon','aria-hidden':'true'},icons[label]);
    button.append(icon,el('strong',{},label));
    button.onclick=handler;menu.appendChild(button);
@@ -1950,6 +1951,7 @@ function renderSavedScripts(){
   addOption('Audition countdown',()=>{if(ensureActive())window.rsOpenTool?.('audition')});
   addOption('Character notebook',()=>{if(ensureActive())window.rsOpenTool?.('notebook')});
   addOption('Character Hot Seat',()=>{if(ensureActive())window.rsOpenHotSeat?.()});
+  addOption('Line Stitch',()=>{if(ensureActive())window.rsOpenLineStitch?.()});
   const ai=el('button',{type:'button',class:'ll-script-ai'},'✨ Add AI notes');
   const aiStatus=el('small',{class:'ll-script-ai-status',role:'status'});
   ai.onclick=async()=>{
@@ -3122,7 +3124,9 @@ function init(){
  dashboard.querySelector('.studio-wordmark').prepend(document.getElementById('studio-masks-template').content.cloneNode(true));
  const homeHelp=document.createElement('button');homeHelp.type='button';homeHelp.className='ll-v12-help-btn ll-v12-home-help';homeHelp.textContent='?';homeHelp.title='Getting Started';homeHelp.setAttribute('aria-label','Getting Started help');homeHelp.onclick=()=>showHelp('home');dashboard.querySelector('.studio-wordmark').append(homeHelp);
  const homeTips=[
+  ['Line Stitch', 'Go blank part-way through a speech? Open Line Stitch in Rehearsal Options or the rehearsal More menu. Tap the word where you get stuck, practise the join, then try it within the whole speech. Saved trouble spots stay with your script.'],
   ['Character Hot Seat', 'Answer an AI interviewer as your character, one question at a time. Open Character Hot Seat in Script Studio, then keep useful answers in that character’s notebook as acting choices.'],
+  ['Vocal warm-up', 'Follow a ten-minute spoken or silent routine before rehearsal. Choose a daily mix or a familiar routine, and use your character’s dialogue for the final minute. Open Vocal warm-up from Home or Rehearsal Options.'],
   ['Director’s Challenge', 'Explore intention and delivery with a chosen prompt, your own challenge or surprise prompts. Open Director’s Challenge in Script Studio or Rehearsal Options.'],
   ['Update a revised script', 'Choose Update script on the Scripts page. Review changed, added and removed lines before accepting. Unchanged lines keep their notes and progress, and you can restore one previous version from Script Studio.'],
   ['First-letter rehearsal', 'Test your memory with one initial per word. Choose First letters in Rehearsal Options, then Learning tools. Press and hold a card to reveal the full line.'],
@@ -3148,7 +3152,7 @@ function init(){
   if(lastHomeTip>=0&&next>=lastHomeTip)next++;
   lastHomeTip=next;[tipTitle.textContent,tipText.textContent]=homeTips[next];
  }
- const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.20.0';dashboard.append(versionFooter);
+ const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.22.1';dashboard.append(versionFooter);
  const importHome=document.getElementById('importBtn');
  importHome.type='button';importHome.className='ll-v12-import-home rs-feature-tile';
  importHome.innerHTML='<span aria-hidden="true">＋</span><strong>Import Script</strong><small>Add a new script to your library</small>';
@@ -3343,6 +3347,7 @@ function init(){
  });
  const voiceHelpStyle=document.createElement('style');voiceHelpStyle.textContent='.ll-voice-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}.ll-voice-heading-row .ll-voice-detail-title{margin:0;min-width:0}.ll-voice-page-help{min-width:43px;min-height:43px;flex-shrink:0}';document.head.append(voiceHelpStyle);
  const helpContent={
+ warmup:{title:'Vocal warm-up — Help',sections:[['Get ready','Open Vocal warm-up from Home or Rehearsal Options. Choose Daily mix for varied practice phrases or Familiar routine for the same phrases each time. A full session lasts ten minutes, including instructions.'],['Use your dialogue','Select Use my script for the final minute, then choose your character. A short passage is taken directly from the active script; the routine also works without an imported script.'],['Spoken and silent guidance','Spoken guide uses the voices available on your device. Choose a guide voice or switch Spoken guide off to follow written prompts. No microphone or AI request is needed.'],['Control the session','Pause and Resume preserve your remaining time. Stop / Reset stops the timer and spoken guide and returns to setup, ready to start a fresh ten-minute warm-up. Repeat instructions repeats the current guidance without restarting the exercise. Skip exercise moves to the next stage and shortens the session. Leaving the screen or putting the app in the background pauses it.'],['Comfort comes first','Keep movements small and sounds easy, at a comfortable pitch and volume. Rest or skip any exercise that feels uncomfortable.']]},
  scriptStudio:{title:'Script Studio — Help',sections:[['Your script tools','Explore performance choices with Director’s Challenge. Update a revised script and compare the changes before accepting; restore the previous version if needed. Set an audition date and see the countdown on Home. Keep a separate character notebook for each speaker. Explore the Four Ws, export to Word, generate AI acting notes, edit dialogue or acting notes, or delete the selected script.'],['Navigation','Back returns to Scripts. Home returns to the dashboard. Deleting a script asks for confirmation.']]},
  home:{title:'Getting Started — Help',sections:[
   ['What does Rehearsal Studio do?','Turn a script into rehearsal cards, practise your lines, listen to the dialogue or record a self-tape. Start by importing a script.'],
@@ -3367,6 +3372,7 @@ function init(){
   ['What does this area do?','Set up how you want to practise the selected script. The three tiles separate scene settings, memory challenges and listening.'],
   ['Rehearsal mode','Select Whole scene, My lines or Cue practice using the buttons. The selected option is highlighted. Set My character so Rehearsal Studio knows which dialogue is yours.'],
   ['Learning tools','Select Read, Prompt or First letters, show or hide acting notes, change cue visibility and optionally shuffle the order.'],
+  ['Line Stitch','Tap Line Stitch in Rehearsal Options or the rehearsal More menu. Choose your character and speech, then tap the first word you forget. Consecutive cards for the same character are treated as one speech. Practise the lead-in and next words together, hide the next words and recall the join, then try the speech from its opening through to the end. First letters and Show speech give help when needed. Hide the help before trying again. Saved trouble spots can be revisited or removed. You judge your own recall; this does not use the microphone or change learnt marks. Changed speeches need fresh stitches.'],
   ['Edit cards during rehearsal','Tap Edit cards above the rehearsal card. Split card lets you tap a gap between words without opening the keyboard. Join next combines neighbouring cards for the same character in script order. Delete card removes the selected card. Use Undo to reverse an edit, Cancel to discard your draft, or Save changes to keep it. Unchanged cards keep their notes and progress.'],
   ['First letters','In Learning tools, select the First letters button. Each word is replaced by its first letter, with punctuation kept. Press and hold the card to read the full line; release to hide it. Works with Needs practice only.'],
   ['Vanishing Lines','Vanishing Lines hides a proportion of words to test your memory.'],
@@ -3434,6 +3440,7 @@ function init(){
    helpBody.append(h,para);
   });
   if(!navRestoring){navStack.push('help:'+key);syncBrowserHistory();}if(helpOrigin!=='home'&&panels[helpOrigin])panels[helpOrigin].hidden=true;dashboard.hidden=true;helpPage.hidden=false;
+  document.dispatchEvent(new CustomEvent('rs-page-shown',{detail:'help:'+key}));
  }
  // Keep one contextual Help control beside the app name on every setup page.
  const helpIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2-2.5 3.7"/><path d="M12 16.5h.01"/></svg>';
@@ -3484,6 +3491,10 @@ function init(){
  window.rsScenePartnerNavigation={
   register(panel){panels.scenePartner=panel;shell.append(panel);},
   open(){show('scenePartner');},back:navigateBack,home:navigateHome
+ };
+ window.rsWarmupNavigation={
+  register(panel){panels.warmup=panel;shell.append(panel);},
+  open(){show('warmup');},back:navigateBack,home:navigateHome
  };
  document.addEventListener('click',event=>{
   const brand=event.target.closest('.studio-wordmark');
@@ -4986,4 +4997,6 @@ html body #ll-v12-shell .ll-rehearsal-tiles>.ll-rehearsal-tile:last-child:nth-ch
 <link rel="stylesheet" href="card-editor.css"><script src="card-edits.js"></script><script src="card-editor.js"></script>
 <link rel="stylesheet" href="scene-partner.css"><script src="scene-partner-core.js"></script><script src="scene-partner.js"></script>
 <link rel="stylesheet" href="character-hot-seat.css"><script src="character-hot-seat.js"></script>
+<link rel="stylesheet" href="line-stitch.css"><script src="line-stitch-core.js"></script><script src="line-stitch.js"></script>
+<link rel="stylesheet" href="vocal-warmup.css"><script src="vocal-warmup-core.js"></script><script src="vocal-warmup.js"></script>
 </body></html>
