@@ -1117,7 +1117,7 @@ function startAiProgress(title){
  const abort=()=>{controller.abort();stage.textContent='Cancelling generation…';cancel.disabled=true;};
  cancel.onclick=abort;dialog.addEventListener('cancel',event=>{event.preventDefault();abort();});
  dialog.append(spinner,heading,stage,progress,elapsed,hint,cancel);document.body.append(dialog);dialog.showModal();tick();const timer=setInterval(tick,1000);
- return {signal:controller.signal,update(message,done,total){stage.textContent=message;if(total){progress.hidden=false;progress.max=total;progress.value=done;progress.setAttribute('aria-valuetext',`${done} of ${total} cards completed`);}},close(){clearInterval(timer);dialog.close();dialog.remove();if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});}};
+ return {signal:controller.signal,cancel:abort,update(message,done,total){stage.textContent=message;if(total){progress.hidden=false;progress.max=total;progress.value=done;progress.setAttribute('aria-valuetext',`${done} of ${total} cards completed`);}},close(){clearInterval(timer);dialog.close();dialog.remove();if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});}};
 }
 
 async function analyseViaNetlify(dialogue, statusElement, button, alreadyConfirmed=false){
@@ -1940,7 +1940,7 @@ function renderSavedScripts(){
   row.rsScriptTitle=script.title;
   const addOption=(label,handler,danger=false)=>{
    const button=el('button',{type:'button',class:'rs-feature-tile'+(danger?' rs-danger':'')});
-   const icons={'Scene Analysis · Four Ws':'◈','Export to Word':'↓','Add AI notes':'✨','Edit script':'✎','Edit acting notes':'✎','Delete script':'×','Audition countdown':'◷','Character notebook':'✎','Character Hot Seat':'💬','Line Stitch':'🧵',"Director’s Challenge":'🎭','Update script':'↻','Restore previous version':'↶'};
+   const icons={'Export to Word':'↓','Add AI notes':'✨','Edit script':'✎','Edit acting notes':'✎','Delete script':'×','Audition countdown':'◷','Character notebook':'✎','Character Hot Seat':'💬','Line Stitch':'🧵',"Director’s Challenge":'🎭','Update script':'↻','Restore previous version':'↶'};
    const icon=el('span',{class:'ll-v12-icon','aria-hidden':'true'},icons[label]);
    button.append(icon,el('strong',{},label));
    button.onclick=handler;menu.appendChild(button);
@@ -1994,7 +1994,6 @@ function renderSavedScripts(){
    }else refreshStudio();
    document.dispatchEvent(new Event('rs-script-deleted'));
   };
-  addOption('Scene Analysis · Four Ws',()=>openFourWs(script));
   addOption('Export to Word',()=>exportScriptToWord(script));
   addOption('Add AI notes',()=>ai.click());
   addOption('Edit script',()=>edit.click());
@@ -2015,35 +2014,61 @@ function refreshStudio(){const s=scene();renderSavedScripts();if(!s)return;
  picker.replaceChildren(...db.scenes.map(script=>new Option(script.title,script.id)));
  picker.value=currentId;
  $x('studioLibrary').replaceChildren(...db.scenes.map(t=>new Option(t.title,t.id)));$x('studioLibrary').value=currentId;$x('studioSceneName').value=s.title;$x('studioCueOnly').checked=cueOnly;$x('studioCheck').value=recognitionMode;$x('studioDirector').value=challengeMode;renderBeatMap();renderTakes()}
-const fourWsStyle=document.createElement('style');
-fourWsStyle.textContent=`#llFourWs{position:fixed;inset:0;z-index:10020;background:#101724;overflow:auto;padding:18px;color:#f5f6fa}#llFourWs[hidden]{display:none!important}#llFourWs .four-wrap{max-width:820px;margin:auto;display:grid;gap:13px}#llFourWs .four-head{display:flex;justify-content:space-between;align-items:center;gap:12px}#llFourWs .four-card{padding:14px;background:#1b2638;border:1px solid #52637a;border-radius:12px;display:grid;gap:7px}#llFourWs textarea,#llFourWs input{width:100%;min-width:0;box-sizing:border-box;padding:11px;background:#101724;color:#fff;border:1px solid #73859c;border-radius:8px;font:inherit}#llFourWs textarea{min-height:90px;resize:vertical;line-height:1.5}#llFourWs .four-actions{display:flex;gap:8px;flex-wrap:wrap}#llFourWs .four-actions button{flex:1 1 150px}#llFourWs .four-help{font-size:13px;color:#c1cede;line-height:1.5}`;
-document.head.appendChild(fourWsStyle);
-const fourWsPage=document.createElement('section');fourWsPage.id='llFourWs';fourWsPage.hidden=true;
-fourWsPage.innerHTML=`<div class="four-wrap"><div class="four-head"><h2 style="margin:0">◈ Scene Analysis · Four Ws</h2><button type="button" id="fourClose">Back to Script Studio</button></div><p id="fourTitle" style="margin:0;color:#e9b86c"></p><p class="four-help">Explore the given circumstances of your scene. Distinguish what the script establishes from possibilities you might explore as an actor. You can edit every answer.</p><div class="four-card"><label for="fourCharacter"><strong>Character focus</strong></label><select id="fourCharacter" style="padding:10px;background:#101724;color:white;border:1px solid #73859c;border-radius:8px"></select></div><div class="four-card"><label for="fourWho"><strong>Who?</strong> — identity, relationships and who you are speaking to</label><textarea id="fourWho"></textarea></div><div class="four-card"><label for="fourWhere"><strong>Where?</strong> — setting, environment and its effect on you</label><textarea id="fourWhere"></textarea></div><div class="four-card"><label for="fourWhen"><strong>When?</strong> — time, period and what happened just before</label><textarea id="fourWhen"></textarea></div><div class="four-card"><label for="fourWhat"><strong>What?</strong> — events, objective, obstacles and stakes</label><textarea id="fourWhat"></textarea></div><div class="four-card"><label for="fourSummary"><strong>Actor's Summary</strong> — practical starting point for performance</label><textarea id="fourSummary" style="min-height:120px"></textarea></div><div class="four-card"><strong>Optional AI scene analysis</strong><p class="four-help" style="margin:0">Generate the Four Ws securely using the app’s existing server-side AI service. No API key is needed here. The script is sent for analysis only when you choose Generate.</p><div class="four-actions"><button type="button" id="fourGenerate">✨ Generate with AI</button><button type="button" id="fourSave">Save analysis</button><button type="button" id="fourExport">↓ Export as text</button></div><p id="fourStatus" role="status" class="four-help" style="margin:0"></p></div></div>`;
+const fourWsPage=document.createElement('section');fourWsPage.id='llFourWs';fourWsPage.className='ll-v12-panel';fourWsPage.hidden=true;
+fourWsPage.innerHTML=`
+ <div class="ll-v12-panel-head"><button type="button" id="fourClose" class="ll-v12-back">Back</button><h2 tabindex="-1">Four Ws</h2><button type="button" id="fourHome" class="ll-v12-home">Home</button></div>
+ <div class="four-credit"><strong>Explore your scene’s given circumstances</strong><p>Who are you? Where are you? When is it? What is happening? Build a clear starting point for rehearsal, keeping script evidence and acting choices distinct.</p><p class="four-help">Rehearsal Studio’s Four Ws worksheet brings these scene preparation questions together in one place.</p></div>
+ <details class="four-reference"><summary>About the Four Ws</summary><p>Given circumstances describe the situation and environment of a scene. Start with what the text establishes, then label any interpretation or imagined detail as your choice. An unanswered question can remain open.</p><p>Who explores identity and relationships. Where considers place and surroundings. When includes the period, time and moment before. What covers the events, what you want, obstacles and stakes.</p><p>Further reading: <a href="https://www.oldvictheatre.com/discover/the-hub/independent-learning/intermediate-directing/given-circumstances/" target="_blank" rel="noopener">The Old Vic: Given circumstances</a>. This worksheet and its practice prompts are Rehearsal Studio’s own adaptation.</p></details>
+ <div class="four-guide"><h3>Try it in rehearsal</h3><ol><li>Read a short passage and note the facts you can point to in the script.</li><li>Add one clearly labelled possibility where the text leaves room for a choice.</li><li>Speak the passage with those circumstances in mind. Record what helps you begin the scene.</li></ol></div>
+ <p id="fourTitle" class="four-help"></p><div id="fourEmpty" hidden><p>Select an imported script to keep an analysis for the whole scene or an individual character.</p><button type="button" id="fourScripts">Choose a script</button></div>
+ <div id="fourWorksheet" class="four-worksheet">
+ <label>Character focus<select id="fourCharacter"></select></label>
+ <div class="four-card"><label for="fourWho"><strong>Who?</strong> Identity, relationships and the person you address</label><p class="four-help">What do you know about these people? What are you choosing to explore?</p><textarea id="fourWho" rows="3" maxlength="12000" placeholder="Script evidence: …&#10;My possible choice: …"></textarea></div>
+ <div class="four-card"><label for="fourWhere"><strong>Where?</strong> Place, surroundings and their effect on you</label><textarea id="fourWhere" rows="3" maxlength="12000" placeholder="What does the script establish about the location?"></textarea></div>
+ <div class="four-card"><label for="fourWhen"><strong>When?</strong> Period, time and the moment before</label><textarea id="fourWhen" rows="3" maxlength="12000" placeholder="What has just happened? What remains uncertain?"></textarea></div>
+ <div class="four-card"><label for="fourWhat"><strong>What?</strong> Events, wants, obstacles and stakes</label><textarea id="fourWhat" rows="3" maxlength="12000" placeholder="What is happening, and what do you want from the other person?"></textarea></div>
+ <div class="four-card"><label for="fourSummary"><strong>Actor’s summary</strong> Your practical starting point</label><textarea id="fourSummary" rows="4" maxlength="12000" placeholder="What will you carry into the first moment of rehearsal?"></textarea></div>
+ <div class="four-card"><h3>Optional AI scene analysis</h3><p class="four-help">Generate an editable draft using this script and character focus. The script is sent to OpenAI only when you choose Generate. Review suggestions as possibilities, then save the choices you want to keep.</p><div class="four-actions"><button type="button" id="fourGenerate" class="primary">Generate with AI</button><button type="button" id="fourSave" class="primary">Save analysis</button><button type="button" id="fourExport">Export as text</button></div></div>
+ </div><p id="fourStatus" role="status" aria-live="polite" class="four-help"></p>`;
 document.body.appendChild(fourWsPage);
-let fourScript=null;
-const fourFields=['Who','Where','When','What','Summary'];
+let fourScript=null,fourDraftKey='';
+const fourFields=['Who','Where','When','What','Summary'],fourDrafts=new Map(),fourFocuses=new Map();
 const fourValue=()=>Object.fromEntries(fourFields.map(k=>[k,document.getElementById('four'+k).value]));
 const fourKey=()=>`ll-four-ws-v1-${fourScript?.id||'none'}-${document.getElementById('fourCharacter').value}`;
-function fourLoad(){let data={};try{data=JSON.parse(localStorage.getItem(fourKey())||'{}')}catch{}for(const k of fourFields)document.getElementById('four'+k).value=data[k]||'';document.getElementById('fourStatus').textContent=Object.keys(data).length?'Saved analysis loaded.':'Start with your own observations, or generate an AI draft.'}
-function openFourWs(script){fourScript=withCurrentScript().find(s=>s.id===script.id)||script;const names=[...new Set((fourScript.cards||[]).map(c=>roleOf(c)).filter(Boolean))];const select=document.getElementById('fourCharacter');select.replaceChildren(new Option('Whole scene',''),...names.map(n=>new Option(n,n)));document.getElementById('fourTitle').textContent=fourScript.title||'Untitled script';fourWsPage.hidden=false;fourLoad();fourWsPage.scrollTop=0;}
-document.getElementById('fourClose').onclick=()=>{fourWsPage.hidden=true};
+function fourStash(){if(fourDraftKey)fourDrafts.set(fourDraftKey,fourValue());}
+function fourLoad(){fourStash();const key=fourKey();let data=fourDrafts.get(key);if(!data){try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{}if(!data||typeof data!=='object'||Array.isArray(data))data={};}fourDraftKey=key;for(const k of fourFields)document.getElementById('four'+k).value=typeof data[k]==='string'?data[k]:'';fourFocuses.set(fourScript.id,document.getElementById('fourCharacter').value);document.getElementById('fourStatus').textContent=Object.keys(data).length?'Your analysis is ready to review. Select Save analysis to keep edits.':'Start with your own observations, or generate an AI draft.';}
+function openFourWs(script){
+ fourStash();fourDraftKey='';fourScript=script?(withCurrentScript().find(s=>s.id===script.id)||script):null;
+ document.getElementById('fourEmpty').hidden=!!fourScript;document.getElementById('fourWorksheet').hidden=!fourScript;
+ document.getElementById('fourTitle').textContent=fourScript?'Active script: '+(fourScript.title||'Untitled script'):'';
+ if(fourScript){const names=[...new Set((fourScript.cards||[]).map(c=>roleOf(c)).filter(Boolean))];const select=document.getElementById('fourCharacter');select.replaceChildren(new Option('Whole scene',''),...names.map(n=>new Option(n,n)));const previous=fourFocuses.get(fourScript.id)||'';select.value=names.includes(previous)?previous:'';fourLoad();}else document.getElementById('fourStatus').textContent='';
+ window.rsFourWsNavigation.open();fourWsPage.querySelector('h2').focus({preventScroll:true});
+}
+window.rsFourWsTool={page:fourWsPage,open:openFourWs};
+document.getElementById('fourClose').onclick=()=>{fourStash();window.rsFourWsNavigation.back();};
+document.getElementById('fourHome').onclick=()=>{fourStash();window.rsFourWsNavigation.home();};
+document.getElementById('fourScripts').onclick=()=>window.rsFourWsNavigation.scripts();
 document.getElementById('fourCharacter').onchange=fourLoad;
-document.getElementById('fourSave').onclick=()=>{try{localStorage.setItem(fourKey(),JSON.stringify(fourValue()));document.getElementById('fourStatus').textContent='Analysis saved on this device.'}catch(e){document.getElementById('fourStatus').textContent='Unable to save: '+e.message}};
+document.getElementById('fourSave').onclick=()=>{if(!fourScript)return;try{localStorage.setItem(fourKey(),JSON.stringify(fourValue()));fourStash();document.getElementById('fourStatus').textContent='Analysis saved on this device.'}catch(e){document.getElementById('fourStatus').textContent='Unable to save: '+e.message}};
+document.addEventListener('rs-page-shown',event=>{if(event.detail!=='fourWs'){fourStash();fourWsPage.rsProgress?.cancel?.();}});
+for(const event of ['rs-script-changing','rs-cards-edited','rs-script-deleted'])document.addEventListener(event,()=>{fourStash();fourWsPage.rsProgress?.cancel?.();fourScript=null;fourDraftKey='';if(!fourWsPage.hidden){document.getElementById('fourWorksheet').hidden=true;document.getElementById('fourEmpty').hidden=false;document.getElementById('fourTitle').textContent='';document.getElementById('fourStatus').textContent='The active script changed. Reopen Four Ws from Techniques to use it.';}});
 document.getElementById('fourExport').onclick=()=>{if(!fourScript)return;const a=fourValue(),focus=document.getElementById('fourCharacter').value;const text=[fourScript.title||'Untitled script','Scene Analysis — Four Ws',focus?'Character: '+focus:'Whole scene',...fourFields.flatMap(k=>['',k==='Summary'?"Actor's Summary":k+'?',a[k]||'(Not yet completed)'])].join('\n');download((fourScript.title||'scene').replace(/[^a-z0-9_-]+/gi,'-')+'-four-ws.txt',new Blob([text],{type:'text/plain;charset=utf-8'}))};
 document.getElementById('fourGenerate').onclick=async()=>{
  const status=document.getElementById('fourStatus'),btn=document.getElementById('fourGenerate');
+ if(!fourScript){status.textContent='Choose an active script first.';return;}
  const script=(fourScript.cards||[]).map(c=>`${roleOf(c)}: ${c.line||''}`).join('\n');
  if(!script.trim()){status.textContent='This script has no dialogue to analyse.';return}
+ if(script.length>42000){status.textContent='This scene is too long for AI analysis. Use a shorter script, or complete the worksheet yourself.';return;}
  if(!confirm('Send this script to the Rehearsal Studio AI service for a Four Ws analysis?'))return;
  btn.disabled=true;status.textContent='Analysing scene…';
- const progress=startAiProgress('Generating the Four Ws');
- progress.update('Analysing Who, What, Where and Why for your scene…');
+ const progress=startAiProgress('Generating the Four Ws');fourWsPage.rsProgress=progress;
+ progress.update('Analysing Who, Where, When and What for your scene…');
  const targetScript=fourScript,targetCharacter=document.getElementById('fourCharacter').value;
  const fourControls=[...fourWsPage.querySelectorAll('input,textarea,select,button')].map(node=>({node,disabled:node.disabled}));fourControls.forEach(({node})=>node.disabled=true);
  try{
   const focus=document.getElementById('fourCharacter').value||'the whole scene';
-  const response=await fetch('/.netlify/functions/analyse-four-ws',{method:'POST',headers:{'Content-Type':'application/json'},signal:progress.signal,body:JSON.stringify({title:targetScript.title||'Untitled',focus,script:script.slice(0,42000)})});
+  const endpoint=typeof location==='object'&&location.hostname.endsWith('.chatgpt.site')?'https://rehearsal-studio.netlify.app/.netlify/functions/analyse-four-ws':'/.netlify/functions/analyse-four-ws';
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},signal:progress.signal,body:JSON.stringify({title:targetScript.title||'Untitled',focus,script:script.slice(0,42000)})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(typeof data.error==='string'?data.error:`Analysis failed (${response.status}).`);
   const result=data.analysis;
@@ -2052,7 +2077,7 @@ document.getElementById('fourGenerate').onclick=async()=>{
   for(const k of fourFields)document.getElementById('four'+k).value=result[k];
   status.textContent='AI draft ready. Review and edit the suggestions, then select Save analysis.';
  }catch(e){status.textContent=progress.signal.aborted?'Generation cancelled. Your existing analysis has not changed.':'AI analysis failed: '+e.message+' Your existing analysis has not been changed.'}
- finally{progress.close();fourControls.forEach(({node,disabled})=>node.disabled=disabled);btn.disabled=false}
+ finally{progress.close();fourWsPage.rsProgress=null;fourControls.forEach(({node,disabled})=>node.disabled=disabled);btn.disabled=false}
 };
 function exportScriptToWord(script){
  const source=withCurrentScript().find(s=>s.id===script.id)||script;
@@ -3132,6 +3157,8 @@ function init(){
  dashboard.querySelector('.studio-wordmark').prepend(document.getElementById('studio-masks-template').content.cloneNode(true));
  const homeHelp=document.createElement('button');homeHelp.type='button';homeHelp.className='ll-v12-help-btn ll-v12-home-help';homeHelp.textContent='?';homeHelp.title='Getting Started';homeHelp.setAttribute('aria-label','Getting Started help');homeHelp.onclick=()=>showHelp('home');dashboard.querySelector('.studio-wordmark').append(homeHelp);
  const homeTips=[
+  ['Four Ws', 'Open Four Ws in Techniques to explore Who, Where, When and What for your active script. Keep the facts separate from possible acting choices and save an analysis for the whole scene or one character.'],
+  ['Meisner Practice', 'Open Meisner Practice in Techniques for partner repetition or a Meisner-inspired solo listening exercise. Pause and resume the practice, hear cues with device voices, and save a discovery afterwards.'],
   ['Physical Character Lab', 'Explore movement and delivery through a five-minute session based on Rudolf Laban’s Eight Effort Actions. Open Techniques from Home, choose Physical Character Lab, compare two qualities, then keep discoveries in your character notebook.'],
   ['Improv Studio', 'Practise without a script. Choose Surprise me for a starting situation or Set my own scene to develop your idea. Act solo or take turns with an AI partner, with optional nudges and the chance to swap roles afterwards.'],
   ['Line Stitch', 'Go blank part-way through a speech? Open Line Stitch in Rehearsal Options or the rehearsal More menu. Tap the word where you get stuck, practise the join, then try it within the whole speech. Saved trouble spots stay with your script.'],
@@ -3164,7 +3191,7 @@ function init(){
   lastHomeTip=next;[tipTitle.textContent,tipText.textContent]=homeTips[next];
   homeTip.open=false;
  }
- const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.25.0';dashboard.append(versionFooter);
+ const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.26.0';dashboard.append(versionFooter);
  const importHome=document.getElementById('importBtn');
  importHome.type='button';importHome.className='ll-v12-import-home rs-feature-tile';
  importHome.innerHTML='<span aria-hidden="true">＋</span><strong>Import Script</strong><small>Add a new script to your library</small>';
@@ -3368,16 +3395,20 @@ function init(){
   ['Choose a technique','Open Techniques from Home to browse the acting technique catalogue. Select a technique to open its guided exercises.'],
   ['Physical Character Lab','Start with a five-minute movement and delivery session based on Rudolf Laban’s Eight Effort Actions. Compare two qualities using your active script or a standalone character, then keep useful discoveries.'],
   ['Ken Rea’s Text Work','Explore thought changes, key words, objectives, points of concentration, initiative and inner mantras. Use your active script or your own passage, follow the original guided exercises and optionally request AI ideas. Save useful choices in the character notebook or as a standalone discovery.'],
+  ['Four Ws','Explore Who, Where, When and What for your active script. Save an analysis for the whole scene or one character, with an optional editable AI draft.'],
+  ['Meisner Practice','Try a timed repetition exercise with a real partner, or a clearly labelled solo listening adaptation using device voices. Keep discoveries afterwards.'],
   ['Find your way back','Back in an exercise returns to Techniques. Home returns to the dashboard.']]},
+ fourWs:{title:'Four Ws — Help',sections:[['Prepare your scene','Open Four Ws from Techniques. Choose your active script and focus on the whole scene or one character. Work through Who, Where, When and What, then write a practical actor’s summary.'],['Evidence and choices','Distinguish what the text establishes from imagined possibilities. Try one choice aloud with a short passage. About the Four Ws includes further reading.'],['Save and AI','Save analysis keeps the selected script and character’s worksheet on this device. Existing saved analyses remain available. Unsaved drafts stay while you switch characters or pages in this session. Generate with AI creates an editable draft after confirmation; review it before saving. Export as text downloads the current worksheet.']]},
+ meisner:{title:'Meisner Practice — Help',sections:[['Choose a practice','Partner repetition guides two real people through listening and repeating an observed statement. Solo listening is Rehearsal Studio’s Meisner-inspired adaptation, using original practice cues or dialogue from your active script.'],['Listen and respond','In solo practice, tap Hear cue, listen to the whole line and respond aloud when ready. Show words reveals the cue and any scripted reply. Next cue moves on only when you choose. Device voices supply the sound; the app does not record, assess or infer your behaviour.'],['Timer and discoveries','Pause and Resume preserve the remaining time. Stop / Reset returns to setup. Leaving the page or app pauses the session and stops speech. Finish opens a reflection you can keep as a standalone discovery or in the chosen character’s notebook.']]},
  textWork:{title:'Ken Rea’s Text Work — Help',sections:[['Explore a passage','Open Techniques, then Ken Rea’s Text Work. Choose your active script, character, starting card and up to six cards including replies, or paste your own passage. Choose one of six exercises and follow the practice steps aloud.'],['Optional AI ideas','Explore this passage with AI sends only the displayed passage, selected character, exercise and your written choice to OpenAI. Quoted words are checked against the passage. Interpretations are suggestions to test; your dialogue is unchanged. AI needs the deployed Netlify app and its configured key. Cancel or leave the page to stop a pending request.'],['Keep a discovery','Write a choice or what changed, then save it to the selected character’s notebook under Other character notes. Standalone discoveries are saved on this device and listed below. This feature uses Rehearsal Studio’s original exercises inspired by themes in Ken Rea’s public course outline; About this approach links to his original teaching.']]},
  warmup:{title:'Vocal warm-up — Help',sections:[['Get ready','Open Vocal warm-up from Home or Rehearsal Options. Choose Daily mix for varied practice phrases or Familiar routine for the same phrases each time. A full session lasts ten minutes, including instructions.'],['Use your dialogue','Select Use my script for the final minute, then choose your character. A short passage is taken directly from the active script; the routine also works without an imported script.'],['Spoken and silent guidance','Spoken guide uses the voices available on your device. Choose a guide voice or switch Spoken guide off to follow written prompts. No microphone or AI request is needed.'],['Control the session','Pause and Resume preserve your remaining time. Stop / Reset stops the timer and spoken guide and returns to setup, ready to start a fresh ten-minute warm-up. Repeat instructions repeats the current guidance without restarting the exercise. Skip exercise moves to the next stage and shortens the session. Leaving the screen or putting the app in the background pauses it.'],['Comfort comes first','Keep movements small and sounds easy, at a comfortable pitch and volume. Rest or skip any exercise that feels uncomfortable.']]},
- scriptStudio:{title:'Script Studio — Help',sections:[['Your script tools','Explore performance choices with Director’s Challenge. Update a revised script and compare the changes before accepting; restore the previous version if needed. Set an audition date and see the countdown on Home. Keep a separate character notebook for each speaker. Explore the Four Ws, export to Word, generate AI acting notes, edit dialogue or acting notes, or delete the selected script.'],['Navigation','Back returns to Scripts. Home returns to the dashboard. Deleting a script asks for confirmation.']]},
+ scriptStudio:{title:'Script Studio — Help',sections:[['Your script tools','Explore performance choices with Director’s Challenge. Update a revised script and compare the changes before accepting; restore the previous version if needed. Set an audition date and see the countdown on Home. Keep a separate character notebook for each speaker. Export to Word, generate AI acting notes, edit dialogue or acting notes, or delete the selected script.'],['Navigation','Back returns to Scripts. Home returns to the dashboard. Deleting a script asks for confirmation.']]},
  home:{title:'Getting Started — Help',sections:[
   ['What does Rehearsal Studio do?','Turn a script into rehearsal cards, practise your lines, listen to the dialogue or record a self-tape. Start by importing a script.'],
   ['Import Script','Use the Import Script shortcut to add a PDF, Word file, text or photograph. Review the imported dialogue carefully before saving.'],
   ['Scripts','Select a saved script to make it active. The highlighted script is used throughout the app. Open Start Rehearsal, Rehearsal Options or Script Studio from Home.'],
   ['Rehearsal Options','Choose Rehearsal mode for your character and scene, Learning tools for memory practice, or Listen to script for spoken dialogue.'],
-  ['Techniques','Browse acting techniques for character and performance: Physical Character Lab, based on Rudolf Laban’s Eight Effort Actions, and Ken Rea’s Text Work, with six exercises and optional AI ideas.'],
+  ['Techniques','Browse acting techniques for character and performance: Physical Character Lab, based on Rudolf Laban’s Eight Effort Actions, Ken Rea’s Text Work, Four Ws scene preparation and Meisner Practice.'],
   ['You are rehearsing','The script name shows your active script. Start Rehearsal opens it with your saved rehearsal settings.'],
   ['Self-Tape Studio and Settings','Self-Tape Studio offers camera rehearsal and recording. Settings controls accessibility, appearance, backups and feedback.'],
   ['Navigation tip','Back returns to the screen you came from. Home returns to the dashboard. During rehearsal, the arrows on the card move between lines.']]},
@@ -3539,6 +3570,15 @@ function init(){
   register(panel){panels.textWork=panel;shell.append(panel);},
   open(){show('textWork');},back:navigateBack,home:navigateHome
  };
+ window.rsMeisnerNavigation={
+  register(panel){panels.meisner=panel;shell.append(panel);},
+  open(){show('meisner');},back:navigateBack,home:navigateHome
+ };
+ window.rsFourWsNavigation={open(){show('fourWs');},back:navigateBack,home:navigateHome,scripts(){show('scripts');}};
+ panels.fourWs=window.rsFourWsTool.page;shell.append(window.rsFourWsTool.page);
+ const fourWsTile=document.createElement('button');fourWsTile.type='button';fourWsTile.id='rsFourWsTechniqueTile';fourWsTile.className='ll-v12-tile rs-technique-tile';
+ fourWsTile.innerHTML='<span class="ll-v12-icon" aria-hidden="true">◈</span><strong>Four Ws</strong><small>Who, Where, When and What · explore the circumstances of your scene</small>';
+ fourWsTile.onclick=()=>window.rsFourWsTool.open(window.rsScriptTools.current());techniquesList.append(fourWsTile);
  document.addEventListener('click',event=>{
   const brand=event.target.closest('.studio-wordmark');
   if(!brand||event.target.closest('button'))return;
@@ -5069,4 +5109,6 @@ html body #ll-v12-shell .ll-rehearsal-tiles>.ll-rehearsal-tile:last-child:nth-ch
 <link rel="stylesheet" href="improv.css"><script src="improv-core.js"></script><script src="improv.js"></script>
 <link rel="stylesheet" href="physical-character.css"><script src="physical-character-core.js"></script><script src="physical-character.js"></script>
 <link rel="stylesheet" href="text-work.css"><script type="module" src="text-work.js"></script>
+<link rel="stylesheet" href="four-ws.css">
+<link rel="stylesheet" href="meisner.css"><script type="module" src="meisner.js"></script>
 </body></html>

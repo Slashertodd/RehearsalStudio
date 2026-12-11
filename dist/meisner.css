@@ -1,0 +1,32 @@
+html body #rsMeisner{max-width:780px;margin-inline:auto;padding-bottom:28px;color:#264535;font-size:1rem;line-height:1.5}
+html body #rsMeisner,html body #rsMeisner *{box-sizing:border-box;min-width:0}
+html body #rsMeisner [hidden]{display:none!important}
+html body #rsMeisner :is(p,h3,blockquote){margin:0;overflow-wrap:anywhere;line-height:1.5}
+html body #rsMeisner .rs-meisner-small{font-size:.875rem;color:#526b5b}
+html body #rsMeisner .rs-meisner-credit{display:grid;gap:8px;padding:14px 16px;background:#e9f1e6;border:1px solid #bbcebb;border-radius:14px;margin:6px 0 16px}
+html body #rsMeisner :is(.rs-meisner-reference,.rs-meisner-guide){padding:16px;border:1px solid #c7d5c5;border-radius:14px;background:#f1f5ed;margin-bottom:16px}
+html body #rsMeisner .rs-meisner-reference summary{min-height:28px;cursor:pointer;font-weight:650;line-height:1.5}
+html body #rsMeisner .rs-meisner-reference p{margin-top:12px}
+html body #rsMeisner :is(#rsMeisnerSetup,#rsMeisnerPartnerFields,#rsMeisnerSoloFields,#rsMeisnerSession,#rsMeisnerComplete,.rs-meisner-guide,.rs-meisner-fields){display:grid;gap:16px}
+html body #rsMeisner label{display:grid;gap:7px;font-size:.875rem;font-weight:650}
+html body #rsMeisner :is(button,input,select,textarea){font:inherit;max-width:100%;color:#264535!important;border:1px solid #a7bfa9!important;border-radius:10px!important;background:#fff!important;padding:11px 13px!important}
+html body #rsMeisner button{min-height:46px;white-space:normal;touch-action:manipulation;box-shadow:0 2px 0 #c4d2c6!important}
+html body #rsMeisner :is(button.primary,button[aria-pressed="true"]){background:#235740!important;color:#fff!important;border-color:#235740!important;font-weight:700}
+html body #rsMeisner button:disabled{opacity:.55!important}
+html body #rsMeisner :is(input,select,textarea){width:100%;min-height:46px}
+html body #rsMeisner textarea{resize:vertical;line-height:1.5;font-size:1rem}
+html body #rsMeisner select{appearance:none;padding-right:35px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23264535' stroke-width='2'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important}
+html body #rsMeisner :is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid #397452!important;outline-offset:3px}
+html body #rsMeisner :is(.rs-meisner-modes,.rs-meisner-actions,.rs-meisner-controls){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body #rsMeisner .rs-meisner-modes{margin:18px 0}
+html body #rsMeisner h3{font-size:1.3rem;color:#235740}
+html body #rsMeisner ol{padding-left:22px;margin:0;display:grid;gap:10px}
+html body #rsMeisner .rs-meisner-time{display:flex;align-items:center;justify-content:space-between;gap:14px}
+html body #rsMeisner #rsMeisnerTime{font-size:2.6rem;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+html body #rsMeisner progress{width:100%;height:8px;accent-color:#397452}
+html body #rsMeisner #rsMeisnerCueCard{display:grid;gap:14px;padding:18px;background:#fff;border:1px solid #bbcebb;border-radius:14px}
+html body #rsMeisner blockquote{padding-left:14px;border-left:3px solid #a7bfa9;font-size:1.125rem;white-space:pre-wrap}
+html body #rsMeisner #rsMeisnerStatus{min-height:1.5em;margin:16px 0;font-size:.875rem}
+html body #rsMeisner #rsMeisnerSaved article{padding:12px 0;border-top:1px solid #c7d5c5;white-space:pre-wrap;overflow-wrap:anywhere}
+html body #rsMeisner a{color:#235740;text-decoration:underline}
+@media(max-width:480px){html body #rsMeisner .ll-v12-panel-head h2{font-size:1.2rem}html body #rsMeisner .rs-meisner-modes{grid-template-columns:1fr}}

@@ -1,0 +1,30 @@
+html body #llFourWs{position:static;inset:auto;z-index:auto;max-width:780px;margin-inline:auto;padding:0 0 28px;overflow:visible;color:#264535!important;font-size:1rem;line-height:1.5;background:transparent!important}
+html body #llFourWs,html body #llFourWs *{box-sizing:border-box;min-width:0}
+html body #llFourWs [hidden]{display:none!important}
+html body #llFourWs :is(p,h3){margin:0;overflow-wrap:anywhere;line-height:1.5}
+html body #llFourWs .four-credit{display:grid;gap:8px;padding:14px 16px;background:#e9f1e6;border:1px solid #bbcebb;border-radius:14px;margin:6px 0 16px}
+html body #llFourWs .four-help{font-size:.875rem;line-height:1.5;color:#526b5b!important}
+html body #llFourWs .four-reference{padding:14px;border:1px solid #c7d5c5;border-radius:12px;background:#f1f5ed}
+html body #llFourWs summary{cursor:pointer;min-height:28px;font-weight:650;line-height:1.5}
+html body #llFourWs .four-reference p{margin-top:12px}
+html body #llFourWs :is(.four-guide,.four-card){display:grid;gap:12px;padding:18px;background:#fff!important;border:1px solid #bbcebb!important;border-radius:14px;box-shadow:none!important}
+html body #llFourWs .four-guide{margin:18px 0}
+html body #llFourWs ol{padding-left:22px;margin:0;display:grid;gap:10px}
+html body #llFourWs h3{font-size:1.25rem;color:#235740}
+html body #llFourWs .four-worksheet{display:grid;gap:16px;margin-top:16px}
+html body #llFourWs label{display:grid;gap:7px;font-size:.875rem;font-weight:650}
+html body #llFourWs :is(button,textarea,input,select){font:inherit;max-width:100%;color:#264535!important;border:1px solid #a7bfa9!important;border-radius:10px!important;background:#fff!important;padding:11px 13px!important}
+html body #llFourWs button{min-height:46px;white-space:normal;touch-action:manipulation;box-shadow:0 2px 0 #c4d2c6!important}
+html body #llFourWs button.primary{background:#235740!important;color:#fff!important;border-color:#235740!important;font-weight:700}
+html body #llFourWs :is(input,select,textarea){width:100%;min-height:46px}
+html body #llFourWs textarea{resize:vertical;line-height:1.5;font-size:1rem}
+html body #llFourWs select{appearance:none;padding-right:35px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23264535' stroke-width='2'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important}
+html body #llFourWs button:disabled{opacity:.55!important}
+html body #llFourWs :is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid #397452!important;outline-offset:3px}
+html body #llFourWs .four-actions{display:flex;flex-wrap:wrap;gap:10px}
+html body #llFourWs .four-actions button{flex:1 1 180px}
+html body #llFourWs a{color:#235740;text-decoration:underline}
+html body #llFourWs :is(#fourEmpty,#fourTitle,#fourStatus){margin-top:16px}
+html body #llFourWs #fourEmpty{display:grid;gap:14px}
+html body #llFourWs #fourStatus{min-height:1.5em}
+@media(max-width:480px){html body #llFourWs .ll-v12-panel-head h2{font-size:1.2rem}}
