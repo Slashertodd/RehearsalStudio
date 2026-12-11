@@ -1,0 +1,46 @@
+/* Physical Character Lab follows the established green studio theme. */
+html body #rsPhysical{max-width:780px;margin-inline:auto;color:#264535;box-sizing:border-box;font-size:1rem}
+html body #rsPhysical [hidden]{display:none!important}
+html body #rsPhysical :is(p,h3,blockquote){margin:0;overflow-wrap:anywhere;line-height:1.5}
+html body #rsPhysical .rs-physical-credit{padding:14px 16px;background:#e9f1e6;border:1px solid #bbcebb;border-radius:14px;margin:6px 0 18px;display:grid;gap:7px}
+html body #rsPhysical .rs-physical-credit strong{font-size:1rem;line-height:1.4}
+html body #rsPhysical .rs-physical-small{font-size:.875rem;line-height:1.5;color:#526b5b}
+html body #rsPhysical :is(button,input,select,textarea){font:inherit;box-sizing:border-box;min-width:0;max-width:100%;color:#264535!important}
+html body #rsPhysical :is(button,input,select,textarea){border:1px solid #a7bfa9!important;border-radius:10px!important;background:#fff!important;padding:11px 13px!important}
+html body #rsPhysical button{min-height:46px;white-space:normal;touch-action:manipulation;box-shadow:0 2px 0 #c4d2c6!important}
+html body #rsPhysical button.primary{background:#235740!important;color:#fff!important;border-color:#235740!important;font-weight:700}
+html body #rsPhysical button:disabled{opacity:.55!important}
+html body #rsPhysical :is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid #397452!important;outline-offset:3px}
+html body #rsPhysical label{display:grid;gap:7px;font-size:.875rem;font-weight:650;min-width:0}
+html body #rsPhysical :is(input,select,textarea){width:100%;min-height:46px}
+html body #rsPhysical textarea{resize:vertical;line-height:1.5}
+html body #rsPhysical select{appearance:none;padding-right:35px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23264535' stroke-width='2'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important}
+html body #rsPhysical :is(.rs-physical-fields,.rs-physical-pairs,.rs-physical-controls){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html body #rsPhysical :is(#rsPhysicalSetup,#rsPhysicalScriptFields,#rsPhysicalFreeFields,#rsPhysicalSession,#rsPhysicalComplete){display:grid;gap:16px}
+html body #rsPhysical .rs-physical-pair{background:#fff;border:1px solid #bbcebb;padding:15px;border-radius:14px;display:grid;gap:9px}
+html body #rsPhysical .rs-physical-pair p{font-size:.875rem}
+html body #rsPhysical .rs-physical-actions{display:flex;flex-wrap:wrap;gap:10px}
+html body #rsPhysical .rs-physical-actions>*{flex:1 1 180px}
+html body #rsPhysical .rs-physical-timing{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:.875rem}
+html body #rsPhysical #rsPhysicalTime{font-size:2.6rem;line-height:1;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+html body #rsPhysical progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#d7e3d3;accent-color:#397452}
+html body #rsPhysical progress::-webkit-progress-bar{background:#d7e3d3}
+html body #rsPhysical progress::-webkit-progress-value{background:#397452}
+html body #rsPhysical progress::-moz-progress-bar{background:#397452}
+html body #rsPhysical .rs-physical-exercise{display:grid;gap:14px;background:#fff;border:1px solid #bbcebb;border-radius:16px;padding:clamp(16px,4vw,24px)}
+html body #rsPhysical .rs-physical-exercise h3{font-size:1.4rem;line-height:1.3;color:#235740}
+html body #rsPhysical #rsPhysicalCue{font-size:1.1rem;line-height:1.6;min-height:4.8em}
+html body #rsPhysical blockquote{border-left:3px solid #a7bfa9;padding-left:14px;font-size:1.2rem;font-weight:600;white-space:pre-wrap}
+html body #rsPhysical.rs-physical-paused .rs-physical-exercise{border-style:dashed;background:#f4f7f0}
+html body #rsPhysical .rs-physical-voice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin:18px 0 10px;padding-top:14px;border-top:1px solid #c7d5c5}
+html body #rsPhysical #rsPhysicalStatus{min-height:1.5em;margin:10px 0;font-size:.875rem}
+html body #rsPhysical .rs-physical-reference{margin-top:16px;padding:14px;border:1px solid #c7d5c5;border-radius:12px;background:#f1f5ed}
+html body #rsPhysical .rs-physical-reference summary{min-height:28px;cursor:pointer;font-size:1rem;font-weight:650;line-height:1.5}
+html body #rsPhysical .rs-physical-reference p{margin-top:12px;font-size:.875rem}
+html body #rsPhysical .rs-physical-table{overflow-x:auto;margin-top:12px}
+html body #rsPhysical table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.4}
+html body #rsPhysical th,html body #rsPhysical td{text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid #c7d5c5;white-space:normal}
+html body #rsPhysical a{color:#235740;text-decoration:underline}
+html body #rsPhysical #rsPhysicalSavedNotes article{padding:12px 0;border-top:1px solid #c7d5c5;white-space:pre-wrap}
+html body #rsPhysical #rsPhysicalComplete h3{font-size:1.5rem;color:#235740}
+@media(max-width:480px){html body #rsPhysical :is(.rs-physical-fields,.rs-physical-pairs,.rs-physical-voice){grid-template-columns:1fr}html body #rsPhysical .ll-v12-panel-head h2{font-size:1.2rem}html body #rsPhysical .rs-physical-actions>*{flex-basis:100%}}

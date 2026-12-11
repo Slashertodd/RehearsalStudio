@@ -3132,6 +3132,7 @@ function init(){
  dashboard.querySelector('.studio-wordmark').prepend(document.getElementById('studio-masks-template').content.cloneNode(true));
  const homeHelp=document.createElement('button');homeHelp.type='button';homeHelp.className='ll-v12-help-btn ll-v12-home-help';homeHelp.textContent='?';homeHelp.title='Getting Started';homeHelp.setAttribute('aria-label','Getting Started help');homeHelp.onclick=()=>showHelp('home');dashboard.querySelector('.studio-wordmark').append(homeHelp);
  const homeTips=[
+  ['Physical Character Lab', 'Explore movement and delivery through a five-minute session based on Rudolf Laban’s Eight Effort Actions. Open Techniques from Home, choose Physical Character Lab, compare two qualities, then keep discoveries in your character notebook.'],
   ['Improv Studio', 'Practise without a script. Choose Surprise me for a starting situation or Set my own scene to develop your idea. Act solo or take turns with an AI partner, with optional nudges and the chance to swap roles afterwards.'],
   ['Line Stitch', 'Go blank part-way through a speech? Open Line Stitch in Rehearsal Options or the rehearsal More menu. Tap the word where you get stuck, practise the join, then try it within the whole speech. Saved trouble spots stay with your script.'],
   ['Character Hot Seat', 'Answer an AI interviewer as your character, one question at a time. Open Character Hot Seat in Script Studio, then keep useful answers in that character’s notebook as acting choices.'],
@@ -3163,13 +3164,13 @@ function init(){
   lastHomeTip=next;[tipTitle.textContent,tipText.textContent]=homeTips[next];
   homeTip.open=false;
  }
- const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.23.1';dashboard.append(versionFooter);
+ const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.25.0';dashboard.append(versionFooter);
  const importHome=document.getElementById('importBtn');
  importHome.type='button';importHome.className='ll-v12-import-home rs-feature-tile';
  importHome.innerHTML='<span aria-hidden="true">＋</span><strong>Import Script</strong><small>Add a new script to your library</small>';
  // Reuse the Scripts import control and its existing import handlers.
  const tiles=dashboard.querySelector('.ll-v12-tiles');
- const defs=[['scripts','📚','Scripts'],['learning','🎭','Rehearsal Options'],['tape','🎥','Self-Tape Studio'],['settings','⚙️','Settings']];
+ const defs=[['scripts','📚','Scripts'],['learning','🎭','Rehearsal Options'],['techniques','◈','Techniques'],['tape','🎥','Self-Tape Studio'],['settings','⚙️','Settings']];
  const panels={};
  defs.forEach(([key,emoji,title])=>{
   const btn=document.createElement('button');btn.type='button';btn.className='ll-v12-tile';btn.innerHTML='<span class="ll-v12-icon" aria-hidden="true">'+emoji+'</span><strong>'+title+'</strong>';btn.addEventListener('click',()=>show(key));tiles.append(btn);
@@ -3183,6 +3184,7 @@ function init(){
      const detail=panels.learning?.querySelector('.ll-rehearsal-detail');
      if(detail&&!detail.hidden){panels.learning.querySelector('.ll-rehearsal-return')?.click();return;}
     }
+    if(key==='techniques'){navigateBack();return;}
     show();
    };
    const home=document.createElement('button');home.type='button';home.className='ll-v12-home';home.textContent='Home';home.setAttribute('aria-label','Return to Home screen');home.onclick=()=>navigateHome();
@@ -3190,6 +3192,9 @@ function init(){
   const help=document.createElement('button');help.type='button';help.className='ll-v12-help-btn';help.textContent='?';help.title='Help with '+title;help.setAttribute('aria-label','Help with '+title);help.onclick=()=>showHelp(key);head.append(help);
   panel.append(head);panels[key]=panel;
  });
+ const techniquesIntro=document.createElement('p');techniquesIntro.className='rs-techniques-intro';techniquesIntro.textContent='Explore acting techniques for character and performance. Choose a technique to begin.';
+ const techniquesList=document.createElement('div');techniquesList.className='rs-techniques-list';techniquesList.setAttribute('aria-label','Acting techniques');
+ panels.techniques.append(techniquesIntro,techniquesList);
  const studioTile=document.createElement('button');studioTile.type='button';studioTile.className='ll-v12-tile';
  studioTile.innerHTML='<span class="ll-v12-icon" aria-hidden="true">✎</span><strong>Script Studio</strong>';
  studioTile.onclick=()=>{
@@ -3358,6 +3363,13 @@ function init(){
  });
  const voiceHelpStyle=document.createElement('style');voiceHelpStyle.textContent='.ll-voice-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}.ll-voice-heading-row .ll-voice-detail-title{margin:0;min-width:0}.ll-voice-page-help{min-width:43px;min-height:43px;flex-shrink:0}';document.head.append(voiceHelpStyle);
  const helpContent={
+ physical:{title:'Physical Character Lab — Help',sections:[['Based on Laban','Physical Character Lab is based on Rudolf Laban’s Eight Effort Actions. These combine weight, space and time into eight movement qualities. The guided exercise wording and five-minute sequence are Rehearsal Studio’s own adaptation. Open About Laban’s Eight Efforts on the exercise page for the full mapping and source links.'],['Choose your practice','From Home, open Techniques, then Physical Character Lab. Select your active script, character and a short passage, or choose A standalone character and enter your own practice words. Choose two different efforts to compare.'],['Five-minute exploration','Find your starting point, explore each effort, compare the two and make the useful discoveries subtle. Use small, comfortable movements, seated or standing. Keep the same person, intention and words so you can notice what changes.'],['Timer and guide','Pause and Resume preserve your remaining time. Stop / Reset returns to setup. Skip stage shortens the session. Repeat instructions repeats the current prompt. Leaving the screen or putting the app in the background pauses the timer and spoken guide. Spoken guidance is optional and uses your device’s voices.'],['Keep a discovery','After the session, write a discovery and save it to the chosen character’s notebook under Other character notes. Standalone discoveries are saved on this device and can be read below the exercise.']]},
+ techniques:{title:'Techniques — Help',sections:[
+  ['Choose a technique','Open Techniques from Home to browse the acting technique catalogue. Select a technique to open its guided exercises.'],
+  ['Physical Character Lab','Start with a five-minute movement and delivery session based on Rudolf Laban’s Eight Effort Actions. Compare two qualities using your active script or a standalone character, then keep useful discoveries.'],
+  ['Ken Rea’s Text Work','Explore thought changes, key words, objectives, points of concentration, initiative and inner mantras. Use your active script or your own passage, follow the original guided exercises and optionally request AI ideas. Save useful choices in the character notebook or as a standalone discovery.'],
+  ['Find your way back','Back in an exercise returns to Techniques. Home returns to the dashboard.']]},
+ textWork:{title:'Ken Rea’s Text Work — Help',sections:[['Explore a passage','Open Techniques, then Ken Rea’s Text Work. Choose your active script, character, starting card and up to six cards including replies, or paste your own passage. Choose one of six exercises and follow the practice steps aloud.'],['Optional AI ideas','Explore this passage with AI sends only the displayed passage, selected character, exercise and your written choice to OpenAI. Quoted words are checked against the passage. Interpretations are suggestions to test; your dialogue is unchanged. AI needs the deployed Netlify app and its configured key. Cancel or leave the page to stop a pending request.'],['Keep a discovery','Write a choice or what changed, then save it to the selected character’s notebook under Other character notes. Standalone discoveries are saved on this device and listed below. This feature uses Rehearsal Studio’s original exercises inspired by themes in Ken Rea’s public course outline; About this approach links to his original teaching.']]},
  warmup:{title:'Vocal warm-up — Help',sections:[['Get ready','Open Vocal warm-up from Home or Rehearsal Options. Choose Daily mix for varied practice phrases or Familiar routine for the same phrases each time. A full session lasts ten minutes, including instructions.'],['Use your dialogue','Select Use my script for the final minute, then choose your character. A short passage is taken directly from the active script; the routine also works without an imported script.'],['Spoken and silent guidance','Spoken guide uses the voices available on your device. Choose a guide voice or switch Spoken guide off to follow written prompts. No microphone or AI request is needed.'],['Control the session','Pause and Resume preserve your remaining time. Stop / Reset stops the timer and spoken guide and returns to setup, ready to start a fresh ten-minute warm-up. Repeat instructions repeats the current guidance without restarting the exercise. Skip exercise moves to the next stage and shortens the session. Leaving the screen or putting the app in the background pauses it.'],['Comfort comes first','Keep movements small and sounds easy, at a comfortable pitch and volume. Rest or skip any exercise that feels uncomfortable.']]},
  scriptStudio:{title:'Script Studio — Help',sections:[['Your script tools','Explore performance choices with Director’s Challenge. Update a revised script and compare the changes before accepting; restore the previous version if needed. Set an audition date and see the countdown on Home. Keep a separate character notebook for each speaker. Explore the Four Ws, export to Word, generate AI acting notes, edit dialogue or acting notes, or delete the selected script.'],['Navigation','Back returns to Scripts. Home returns to the dashboard. Deleting a script asks for confirmation.']]},
  home:{title:'Getting Started — Help',sections:[
@@ -3365,6 +3377,7 @@ function init(){
   ['Import Script','Use the Import Script shortcut to add a PDF, Word file, text or photograph. Review the imported dialogue carefully before saving.'],
   ['Scripts','Select a saved script to make it active. The highlighted script is used throughout the app. Open Start Rehearsal, Rehearsal Options or Script Studio from Home.'],
   ['Rehearsal Options','Choose Rehearsal mode for your character and scene, Learning tools for memory practice, or Listen to script for spoken dialogue.'],
+  ['Techniques','Browse acting techniques for character and performance: Physical Character Lab, based on Rudolf Laban’s Eight Effort Actions, and Ken Rea’s Text Work, with six exercises and optional AI ideas.'],
   ['You are rehearsing','The script name shows your active script. Start Rehearsal opens it with your saved rehearsal settings.'],
   ['Self-Tape Studio and Settings','Self-Tape Studio offers camera rehearsal and recording. Settings controls accessibility, appearance, backups and feedback.'],
   ['Navigation tip','Back returns to the screen you came from. Home returns to the dashboard. During rehearsal, the arrows on the card move between lines.']]},
@@ -3517,6 +3530,14 @@ function init(){
  window.rsImprovNavigation={
   register(panel){panels.improv=panel;shell.append(panel);},
   open(){show('improv');},back:navigateBack,home:navigateHome
+ };
+ window.rsPhysicalNavigation={
+  register(panel){panels.physical=panel;shell.append(panel);},
+  open(){show('physical');},back:navigateBack,home:navigateHome,techniques(){navigateBack();}
+ };
+ window.rsTextWorkNavigation={
+  register(panel){panels.textWork=panel;shell.append(panel);},
+  open(){show('textWork');},back:navigateBack,home:navigateHome
  };
  document.addEventListener('click',event=>{
   const brand=event.target.closest('.studio-wordmark');
@@ -4939,6 +4960,16 @@ html body #setupScreen #viewMode[hidden]{display:none!important}
 #selfTapeScreen #stReviewPanel .st-delete-take{margin-top:10px;background:#843c4a!important;border-color:#b87583!important;color:#fff!important}
 </style>
 <style id="rs-compact-landings">
+/* Acting technique catalogue, shared by each technique's launch button. */
+html body #ll-v12-techniques{max-width:780px;margin-inline:auto;color:#264535;font-size:1rem}
+html body #ll-v12-techniques .rs-techniques-intro{margin:0 0 16px;line-height:1.5}
+html body #ll-v12-techniques .rs-techniques-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+html body #ll-v12-techniques .rs-technique-tile{display:grid;grid-template-columns:32px minmax(0,1fr);align-content:center;align-items:center;gap:8px 12px;min-height:110px;padding:16px;border:1px solid #a7bfa9!important;border-radius:14px;background:linear-gradient(155deg,#fff,#eef3e9)!important;color:#264535!important;box-shadow:inset 0 1px 0 #fff,0 2px 0 #c4d2c6!important;white-space:normal;touch-action:manipulation}
+html body #ll-v12-techniques .rs-technique-tile .ll-v12-icon{grid-row:1/3;font-size:28px;line-height:1;text-align:center}
+html body #ll-v12-techniques .rs-technique-tile strong{font-size:1.125rem;line-height:1.3;overflow-wrap:anywhere}
+html body #ll-v12-techniques .rs-technique-tile small{grid-column:2;font-size:.875rem;line-height:1.5;color:#526b5b}
+html body #ll-v12-techniques .rs-technique-tile:hover{background:#e9f1e6!important;border-color:#397452!important}
+html body #ll-v12-techniques .rs-technique-tile:focus-visible{outline:3px solid #397452!important;outline-offset:3px}
 /* Landing pages: fit the navigation to phone screens without clipping content. */
 html body #ll-v12-dashboard:not([hidden]){min-height:0!important;gap:10px!important}
 html body #setupScreen.ll-v12-ready{padding-bottom:8px!important}
@@ -5036,4 +5067,6 @@ html body #ll-v12-shell .ll-rehearsal-tiles>.ll-rehearsal-tile:last-child:nth-ch
 <link rel="stylesheet" href="line-stitch.css"><script src="line-stitch-core.js"></script><script src="line-stitch.js"></script>
 <link rel="stylesheet" href="vocal-warmup.css"><script src="vocal-warmup-core.js"></script><script src="vocal-warmup.js"></script>
 <link rel="stylesheet" href="improv.css"><script src="improv-core.js"></script><script src="improv.js"></script>
+<link rel="stylesheet" href="physical-character.css"><script src="physical-character-core.js"></script><script src="physical-character.js"></script>
+<link rel="stylesheet" href="text-work.css"><script type="module" src="text-work.js"></script>
 </body></html>
