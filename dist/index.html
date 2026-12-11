@@ -3101,6 +3101,14 @@ body button.primary,#ll-v12-resume,.ll-v12-start,#startRehearsalTop,
 #ll-v12-dashboard .ll-home-tip h2{margin:0 0 8px;font-size:1.1rem;color:#5b3fa0}
 #ll-v12-dashboard .ll-home-tip h3{margin:0 0 5px;font-size:1rem;color:#211a3a}
 #ll-v12-dashboard .ll-home-tip p{margin:0;font-size:1rem;line-height:1.5}
+#ll-v12-dashboard .ll-home-tip>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;min-height:44px;list-style:none;cursor:pointer;color:#302a4c}
+#ll-v12-dashboard .ll-home-tip>summary::-webkit-details-marker{display:none}
+#ll-v12-dashboard .ll-home-tip-label{font-size:.875rem;line-height:1.2;font-weight:700;color:#5b3fa0}
+#ll-v12-dashboard .ll-home-tip-title{grid-column:1;font-size:1rem;line-height:1.2;color:#211a3a}
+#ll-v12-dashboard .ll-home-tip>summary::after{content:'+';grid-column:2;grid-row:1/3;font-size:24px;line-height:1;color:#5b3fa0}
+#ll-v12-dashboard .ll-home-tip[open]>summary::after{content:'−'}
+#ll-v12-dashboard .ll-home-tip[open]>summary{margin-bottom:8px}
+#ll-v12-dashboard .ll-home-tip>summary:focus-visible{outline:3px solid #5b3fa0;outline-offset:4px;border-radius:6px}
 @media(max-width:739px){#ll-v12-dashboard .ll-home-tip{padding:12px 14px}}
 </style>
 <style id="ll-v12-phase4-navigation">
@@ -3143,17 +3151,19 @@ function init(){
   ['Choose your active script', 'Select a script on the Scripts page. Its highlight shows which script the rehearsal and Script Studio tools will use.'],
   ['Import script pictures', 'Choose Script pictures in Import Script to add several printed pages, arrange their order and read them together. Use Handwritten script for handwriting. Check the dialogue before saving.']
  ];
- const homeTip=document.createElement('section');homeTip.className='ll-home-tip';homeTip.setAttribute('aria-labelledby','ll-home-tip-heading');
- const tipHeading=document.createElement('h2');tipHeading.id='ll-home-tip-heading';tipHeading.textContent='Did you know?';
- const tipTitle=document.createElement('h3');const tipText=document.createElement('p');homeTip.append(tipHeading,tipTitle,tipText);dashboard.append(homeTip);
+ const homeTip=document.createElement('details');homeTip.className='ll-home-tip';
+ const tipSummary=document.createElement('summary');
+ const tipHeading=document.createElement('span');tipHeading.id='ll-home-tip-heading';tipHeading.className='ll-home-tip-label';tipHeading.textContent='Did you know?';
+ const tipTitle=document.createElement('strong');tipTitle.className='ll-home-tip-title';const tipText=document.createElement('p');tipSummary.append(tipHeading,tipTitle);homeTip.append(tipSummary,tipText);dashboard.append(homeTip);
  let lastHomeTip=-1;
  function refreshHomeTip(){
   // Choose uniformly from all tips except the one just shown.
   let next=Math.floor(Math.random()*(homeTips.length-(lastHomeTip<0?0:1)));
   if(lastHomeTip>=0&&next>=lastHomeTip)next++;
   lastHomeTip=next;[tipTitle.textContent,tipText.textContent]=homeTips[next];
+  homeTip.open=false;
  }
- const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.23.0';dashboard.append(versionFooter);
+ const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.23.1';dashboard.append(versionFooter);
  const importHome=document.getElementById('importBtn');
  importHome.type='button';importHome.className='ll-v12-import-home rs-feature-tile';
  importHome.innerHTML='<span aria-hidden="true">＋</span><strong>Import Script</strong><small>Add a new script to your library</small>';
@@ -4937,9 +4947,10 @@ html body #ll-v12-dashboard .ll-v12-hero{padding:12px 14px!important}
 html body #ll-v12-dashboard .studio-masks{width:52px}
 html body #ll-v12-dashboard .ll-v12-resume{padding:10px 12px!important;gap:4px!important}
 html body #ll-v12-dashboard .ll-v12-resume small{font-size:1rem!important;line-height:1.3}
-html body #ll-v12-dashboard #ll-v12-resume{min-height:3.25rem!important;padding:12px 14px!important;margin-top:4px!important;font-size:1rem!important}
+html body #ll-v12-dashboard #ll-v12-resume{min-height:3rem!important;padding:9px 14px!important;margin-top:4px!important;font-size:1rem!important}
 html body #ll-v12-dashboard .ll-v12-tiles{gap:8px!important}
-html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile{min-height:4rem!important;padding:12px 10px!important;gap:7px!important}
+html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile{min-height:3.5rem!important;padding:8px 10px!important;gap:7px!important;align-content:center}
+html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile small{grid-column:1/-1}
 html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile strong{font-size:1rem!important}
 html body #ll-v12-dashboard .ll-home-tip{margin:0;padding:10px 12px}
 html body #ll-v12-dashboard .ll-home-tip h2{margin-bottom:4px;font-size:1rem}
@@ -4970,7 +4981,7 @@ html body #rs-script-studio .rs-studio-title{margin:6px 0 10px;overflow-wrap:any
  html body #ll-v12-shell{padding:4px 0!important}
  html body #ll-v12-shell:has(#ll-v12-dashboard:not([hidden])){padding:2px 0!important}
  html body #ll-v12-dashboard .ll-v12-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
- html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile:last-child{grid-column:1/-1}
+ html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile:last-child:nth-child(odd){grid-column:1/-1}
  html body #ll-v12-dashboard .studio-wordmark .studio-name{font-size:clamp(22px,6vw,36px)!important}
  html body #ll-v12-dashboard .ll-v12-hero{padding:10px!important}
  html body #ll-v12-dashboard .studio-masks{width:44px}
@@ -4985,11 +4996,24 @@ html body #rs-script-studio .rs-studio-title{margin:6px 0 10px;overflow-wrap:any
  html body #ll-v12-dashboard .ll-v12-resume{padding:8px 10px!important}
  html body #ll-v12-dashboard .ll-v12-hero{padding:8px 10px!important}
 }
+@media(max-height:600px){
+ html body #ll-v12-dashboard .ll-v12-tiles{gap:6px!important}
+ html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile{min-height:3.25rem!important;padding:6px 8px!important}
+}
 /* Landscape uses more columns instead of reducing readable text. */
 @media(min-width:600px) and (max-height:540px){
- html body #ll-v12-dashboard .ll-v12-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html body #setupScreen.ll-v12-ready{padding:6px 8px!important}
+ html body #ll-v12-shell:has(#ll-v12-dashboard:not([hidden])){padding:2px 0!important}
+ html body #ll-v12-dashboard:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ html body #ll-v12-dashboard .ll-v12-hero{grid-column:1;grid-row:1;align-self:stretch;display:grid;align-items:center}
+ html body #ll-v12-dashboard .studio-wordmark .studio-name{font-size:clamp(22px,3.2vw,32px)!important}
+ html body #ll-v12-dashboard .studio-masks{width:40px}
+ html body #ll-v12-dashboard :is(.ll-v12-tiles,.ll-home-tip,.ll-home-version-footer,.rs-countdown){grid-column:1/-1}
+ html body #ll-v12-dashboard .ll-v12-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
  html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile:last-child{grid-column:auto}
- html body #ll-v12-dashboard .ll-v12-resume{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ html body #ll-v12-dashboard .ll-v12-tiles .ll-v12-tile{grid-template-columns:28px minmax(0,1fr)}
+ html body #ll-v12-dashboard .ll-v12-tile .ll-v12-icon{width:28px;height:28px}
+ html body #ll-v12-dashboard .ll-v12-resume{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
  html body #ll-v12-dashboard #ll-v12-resume{grid-column:2;grid-row:1/3;margin:0!important}
  html body #ll-v12-shell #rs-script-studio .rs-studio-features{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

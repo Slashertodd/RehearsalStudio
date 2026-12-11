@@ -62,4 +62,3 @@ html body #rsWarmup .rs-warmup-help a{color:#235740;text-decoration:underline}
  html body #rsWarmup .rs-warmup-voice{grid-template-columns:1fr}
  html body #rsWarmup .rs-warmup-setup-actions>button{flex-basis:100%}
 }
-@media(min-width:600px) and (max-height:540px){html body #ll-v12-dashboard .ll-v12-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
