@@ -3124,6 +3124,7 @@ function init(){
  dashboard.querySelector('.studio-wordmark').prepend(document.getElementById('studio-masks-template').content.cloneNode(true));
  const homeHelp=document.createElement('button');homeHelp.type='button';homeHelp.className='ll-v12-help-btn ll-v12-home-help';homeHelp.textContent='?';homeHelp.title='Getting Started';homeHelp.setAttribute('aria-label','Getting Started help');homeHelp.onclick=()=>showHelp('home');dashboard.querySelector('.studio-wordmark').append(homeHelp);
  const homeTips=[
+  ['Improv Studio', 'Practise without a script. Choose Surprise me for a starting situation or Set my own scene to develop your idea. Act solo or take turns with an AI partner, with optional nudges and the chance to swap roles afterwards.'],
   ['Line Stitch', 'Go blank part-way through a speech? Open Line Stitch in Rehearsal Options or the rehearsal More menu. Tap the word where you get stuck, practise the join, then try it within the whole speech. Saved trouble spots stay with your script.'],
   ['Character Hot Seat', 'Answer an AI interviewer as your character, one question at a time. Open Character Hot Seat in Script Studio, then keep useful answers in that character’s notebook as acting choices.'],
   ['Vocal warm-up', 'Follow a ten-minute spoken or silent routine before rehearsal. Choose a daily mix or a familiar routine, and use your character’s dialogue for the final minute. Open Vocal warm-up from Home or Rehearsal Options.'],
@@ -3152,7 +3153,7 @@ function init(){
   if(lastHomeTip>=0&&next>=lastHomeTip)next++;
   lastHomeTip=next;[tipTitle.textContent,tipText.textContent]=homeTips[next];
  }
- const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.22.1';dashboard.append(versionFooter);
+ const versionFooter=document.createElement('small');versionFooter.className='ll-home-version-footer';versionFooter.textContent='v12.23.0';dashboard.append(versionFooter);
  const importHome=document.getElementById('importBtn');
  importHome.type='button';importHome.className='ll-v12-import-home rs-feature-tile';
  importHome.innerHTML='<span aria-hidden="true">＋</span><strong>Import Script</strong><small>Add a new script to your library</small>';
@@ -3409,6 +3410,13 @@ function init(){
   ['After changing a voice','Prepare script audio again to apply changed voice or accent settings. Previously prepared audio does not automatically change.'],
   ['Storage and usage','Prepared audio is saved in this browser on this device. Replaying saved clips does not make a new AI generation request; previews and newly prepared clips do. Clearing browser data may remove them.'],
   ['If something goes wrong','Check that the audio is fully prepared. If clips are missing or invalid, clear saved audio for the script and prepare it again. AI generation requires the deployed Netlify app.']]},
+ improv:{title:'Improv Studio — Help',sections:[
+  ['Set the scene','Open Improv Studio from Home or Rehearsal Options. Surprise me supplies an editable starting situation. Set my own scene accepts a short idea and optional roles; Develop my scene fills the gaps, or Set the details myself lets you write the card without AI.'],
+  ['Choose your practice','Select Solo or AI partner, a tone and one, three or five minutes. Check both roles, where you are, what you want and the starting situation. Relationship, physical activity and your partner’s objective can also be edited. No imported script is needed.'],
+  ['Solo practice','Act aloud to an imagined partner. Give me a nudge offers an optional change of approach. Spoken cues use a voice supplied by your device.'],
+  ['AI partner','Your partner responds to what you establish in the scene. Tap Speak my reply to dictate, then check or edit the recognised words. Tap Over to you when ready for the partner to respond. You can always type instead. The app never hands over automatically during a pause in your speech.'],
+  ['Pause and finish','Pause stops the timer, listening, speech and pending requests. Leaving the page or putting the app in the background also pauses an active scene. Resume when ready. Restart begins the same scene again; Finish offers a reflection question, Repeat scene, Swap roles, New scene and Edit scene. The timer gives a gentle notice rather than cutting the scene off. AI waiting time is excluded.'],
+  ['Privacy and connection','Developing a scene sends your idea to OpenAI. AI partner turns send the scene and session dialogue. Your browser’s speech recognition may process microphone audio online; Rehearsal Studio does not record it. Scene setup is saved on this device; session dialogue stays only while the session is open. AI features need an internet connection.']]},
  scenePartner:{title:'Scene Partner — Help',sections:[
   ['Start a rehearsal','Choose your character, then Start Scene Partner. Other characters speak while the app waits for you to deliver your own lines. A selected rehearsal section is respected.'],
   ['Hands-free and prompts','Allow microphone access when asked. Say “prompt” on its own to hear the next few words. The app waits for enough of your line, including its ending, before continuing. Recognition is a rehearsal aid and can make mistakes.'],
@@ -3495,6 +3503,10 @@ function init(){
  window.rsWarmupNavigation={
   register(panel){panels.warmup=panel;shell.append(panel);},
   open(){show('warmup');},back:navigateBack,home:navigateHome
+ };
+ window.rsImprovNavigation={
+  register(panel){panels.improv=panel;shell.append(panel);},
+  open(){show('improv');},back:navigateBack,home:navigateHome
  };
  document.addEventListener('click',event=>{
   const brand=event.target.closest('.studio-wordmark');
@@ -4999,4 +5011,5 @@ html body #ll-v12-shell .ll-rehearsal-tiles>.ll-rehearsal-tile:last-child:nth-ch
 <link rel="stylesheet" href="character-hot-seat.css"><script src="character-hot-seat.js"></script>
 <link rel="stylesheet" href="line-stitch.css"><script src="line-stitch-core.js"></script><script src="line-stitch.js"></script>
 <link rel="stylesheet" href="vocal-warmup.css"><script src="vocal-warmup-core.js"></script><script src="vocal-warmup.js"></script>
+<link rel="stylesheet" href="improv.css"><script src="improv-core.js"></script><script src="improv.js"></script>
 </body></html>
