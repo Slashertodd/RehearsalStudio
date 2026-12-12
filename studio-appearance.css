@@ -204,16 +204,41 @@ html.rs-icons-ready body #ll-v12-dashboard .ll-home-tip summary::after { grid-co
   html.rs-icons-ready body #setupScreen #ll-v12-dashboard .rs-workspace-home-actions button[data-rs-icon-tile]:not([hidden]) { min-height: 88px !important; }
   html.rs-icons-ready body #setupScreen #ll-v12-dashboard .ll-v12-tiles { gap: 8px !important; }
   html.rs-icons-ready body #setupScreen #ll-v12-dashboard .ll-v12-tiles button[data-rs-icon-tile]:not([hidden]) { min-height: 116px !important; padding: 12px 6px !important; }
-  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .rs-techniques-list, .ll-settings-tiles) button[data-rs-icon-tile] {
+  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .ll-settings-tiles) button[data-rs-icon-tile] {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px !important;
     padding: 14px !important;
   }
-  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .rs-techniques-list, .ll-settings-tiles) button[data-rs-icon-tile]::before { grid-column: 1; grid-row: 1; }
-  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .rs-techniques-list, .ll-settings-tiles) button[data-rs-icon-tile] > strong { grid-column: 1 !important; grid-row: 2 !important; }
-  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .rs-techniques-list, .ll-settings-tiles) button[data-rs-icon-tile] > small { grid-column: 1 !important; grid-row: 3; }
+  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .ll-settings-tiles) button[data-rs-icon-tile]::before { grid-column: 1; grid-row: 1; }
+  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .ll-settings-tiles) button[data-rs-icon-tile] > strong { grid-column: 1 !important; grid-row: 2 !important; }
+  html.rs-icons-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .ll-settings-tiles) button[data-rs-icon-tile] > small { grid-column: 1 !important; grid-row: 3; }
   html.rs-icons-ready body #setupScreen #ll-v12-shell .ll-v12-panel-head button[data-rs-icon]::before { display: none; }
 }
+
+/* Keep catalogue titles beside their icons, including on narrow phones. */
+html.rs-icons-ready body #setupScreen #ll-v12-shell #ll-v12-techniques .rs-technique-tile:not([hidden]) {
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  min-height: 88px !important;
+  padding: 12px 14px !important;
+  gap: 4px 12px !important;
+}
+html.rs-icons-ready body #ll-v12-techniques .rs-technique-tile::before {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+html.rs-workspace-ready #rsWorkspace-learnLines label[for="vanishLevel"] > span {
+  font-size: 1.125rem !important;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--rs-ink);
+}
+html.rs-icons-ready body #setupScreen #ll-v12-shell :is(#rsLearningModes, #rsRehearsalModes) button[data-rs-icon] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+}
+html.rs-icons-ready body :is(#rsLearningModes, #rsRehearsalModes) button[data-rs-icon]::before { margin: 0; }
 @media (max-height: 700px) {
   html.rs-icons-ready body #ll-v12-dashboard:not([hidden]) { gap: 8px !important; }
   html.rs-icons-ready body #ll-v12-dashboard .ll-v12-hero { padding: 12px 16px !important; }

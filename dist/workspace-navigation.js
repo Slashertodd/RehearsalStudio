@@ -50,18 +50,24 @@
     const emptyHome = make('div', 'rs-workspace-empty'); emptyHome.id = 'rsWorkspaceEmpty';
     emptyHome.append(make('h2', '', 'Start with a script'), make('p', '', 'Import a script, check the cards, then prepare and rehearse. You can also explore techniques and practice without one.'));
     button('Import a script', () => $('importBtn').click(), emptyHome, 'primary'); dashboard.querySelector('.ll-v12-resume').after(emptyHome);
-    const practice = section($('ll-v12-techniques'), 'Practice'); practice.id = 'rsWorkspacePractice';
-    practice.append(make('p', '', 'Warm up or improvise, with or without a script.'));
-    const practiceTiles = make('div', 'rs-workspace-grid'); practice.append(practiceTiles);
+    const techniquesList = $('ll-v12-techniques').querySelector('.rs-techniques-list');
+    const practiceTiles = [];
     for (const t of originalTiles) {
       const label = t.querySelector('strong')?.textContent || '';
       if (['Scripts', 'Settings'].includes(label)) continue;
       if (label === 'Techniques') { t.querySelector('strong').textContent = 'Techniques & practice'; continue; }
-      if (['Vocal warm-up', 'Improv Studio'].includes(label)) { practiceTiles.append(t); continue; }
+      if (['Vocal warm-up', 'Improv Studio'].includes(label)) {
+        t.classList.add('rs-technique-tile');
+        t.append(make('small', '', label === 'Vocal warm-up' ? 'A guided ten-minute routine, with or without a script' : 'Set a scene and practise solo or with an AI partner'));
+        practiceTiles.push(t); continue;
+      }
       t.hidden = true;
     }
     $('ll-v12-techniques').querySelector('h2').textContent = 'Techniques & practice';
-    $('ll-v12-techniques').querySelector('.rs-techniques-intro').textContent = 'Explore the technique catalogue below, or choose a warm-up or improvisation exercise.';
+    $('ll-v12-techniques').querySelector('.rs-techniques-intro').textContent = 'Warm up, improvise or explore your character. Choose a practice to begin.';
+    const hotSeatTile = tile('Character Hot Seat', 'Answer an AI interviewer as your active script’s character', () => window.rsOpenHotSeat?.());
+    hotSeatTile.id = 'rsHotSeatTechniqueTile'; hotSeatTile.className = 'll-v12-tile rs-technique-tile';
+    techniquesList.prepend(...practiceTiles, hotSeatTile);
 
     // The legacy controls keep their IDs, listeners and hidden experimental tools.
     window.rsWorkspaceActive = true;
