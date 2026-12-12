@@ -159,7 +159,7 @@
     }
     document.addEventListener('rs-open-script-studio', organisePrepare);
     const prepareNext = make('div', 'rs-workspace-actions');
-    button('Rehearse this script', () => nav.open('learning'), prepareNext, 'primary');
+    button('Rehearse this script', () => $('startRehearsalTop').click(), prepareNext, 'primary');
     button('Self-Tape', () => $('stOpen').click(), prepareNext);
     prepare.append(prepareNext);
     const savedList = $('llSavedScriptsList');
