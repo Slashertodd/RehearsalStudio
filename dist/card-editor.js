@@ -19,8 +19,8 @@
    <div class="rs-card-edit-footer"><button type="button" id="rsCardEditUndo">Undo</button><button type="button" id="rsCardEditSave" class="primary">Save changes</button></div>
   </div>`;
   document.body.append(dialog);
-  let draft=null,baseline='',splitOffset=null;
-  function close(){dialog.close();draft=null;edit.focus();}
+  let draft=null,baseline='',splitOffset=null,returnFocus=null;
+  function close(){dialog.close();draft=null;const prepare=$('rs-script-studio');(returnFocus?.isConnected?returnFocus:prepare&&!prepare.hidden?prepare.querySelector('h2'):edit).focus();}
   function cancel(){if(draft&&model.dirty(draft)&&!confirm('Discard the unsaved card edits?'))return;close();}
   function refresh(message=''){
    const entry=draft.entries[draft.index],next=draft.entries[draft.index+1],same=!!(entry&&next&&model.speaker(entry.card)===model.speaker(next.card));
@@ -38,8 +38,9 @@
    $('rsCardEditStatus').textContent=message;
   }
   function change(action,offset){try{model.apply(draft,action,offset);refresh({split:'Card split into two.',join:'Cards joined.',delete:'Card deleted. Use Undo to restore it.'}[action]+' Save changes to keep your edits.');$('rsCardEditContent').focus();}catch(e){$('rsCardEditStatus').textContent=e.message;}}
-  edit.onclick=()=>{
+  edit.onclick=window.rsOpenCardEditor=()=>{
    const state=api.begin();if(!state)return;
+   returnFocus=document.activeElement;
    baseline=JSON.stringify(state.script);draft=model.create(state.script,state.index,state.section);
    $('rsCardEditScript').textContent=state.script.title;refresh();dialog.showModal();$('rsCardEditTitle').focus();
   };

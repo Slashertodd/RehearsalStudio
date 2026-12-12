@@ -1,0 +1,334 @@
+/* Workspace presentation. These scoped rules replace the mixed legacy button
+   finishes; the rehearsal stage and camera gesture controls keep their layouts. */
+html.rs-workspace-ready {
+  --rs-ink: #264535;
+  --rs-muted: #526b5b;
+  --rs-line: #b6c9b8;
+  --rs-green: #235740;
+  --rs-radius: 12px;
+}
+html.rs-workspace-ready #setupScreen [hidden],
+html.rs-workspace-ready body #setupScreen #ll-v12-shell [hidden],
+html.rs-workspace-ready body #rehearsalScreen #llMoreMenu [hidden] {
+  display: none !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell {
+  width: 100%;
+  min-width: 0;
+  max-width: 816px;
+  margin-inline: auto;
+  gap: 12px;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell > .ll-v12-panel {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* One button shape and readable labels throughout setup and the tool dialogs. */
+html.rs-workspace-ready body #setupScreen #ll-v12-shell button:not(.ll-v12-help-btn),
+html.rs-workspace-ready body :is(.rs-tool-dialog, #rsActorDialog, #rsHotSeatDialog, #editor, #llNotesEditor) button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 11px 14px !important;
+  border: 1px solid var(--rs-line) !important;
+  border-radius: var(--rs-radius) !important;
+  background: linear-gradient(155deg, #fff, #f1f5ed) !important;
+  color: var(--rs-ink) !important;
+  box-shadow: 0 2px 0 #c4d2c6 !important;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  font-weight: 650;
+  line-height: 1.35 !important;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  touch-action: manipulation;
+  text-shadow: none;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(button.primary, button.ll-v12-start, button[aria-pressed="true"], button[aria-current="page"]),
+html.rs-workspace-ready body #setupScreen #ll-v12-shell #ll-v12-resume,
+html.rs-workspace-ready body :is(.rs-tool-dialog, #rsActorDialog, #rsHotSeatDialog, #editor, #llNotesEditor) button.primary {
+  background: var(--rs-green) !important;
+  color: #fff !important;
+  border-color: var(--rs-green) !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(button.rs-danger, button.ll-delete-script, button.ll-script-menu-danger) {
+  color: #9e2642 !important;
+  background: #fff3f5 !important;
+  border-color: #dfb6c0 !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell button:focus-visible {
+  outline: 3px solid #397452 !important;
+  outline-offset: 3px !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+@media (hover: hover) {
+  html.rs-workspace-ready body #setupScreen #ll-v12-shell button:hover:not(:disabled) {
+    border-color: #397452 !important;
+    filter: brightness(.97);
+    transform: none;
+  }
+}
+
+/* Each page starts with just its own title, Back and Home. */
+html.rs-workspace-ready body #setupScreen #ll-v12-shell .ll-v12-panel-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 10px !important;
+  background: #fff !important;
+  border: 1px solid #d6e0d5 !important;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #173e2d09 !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell .ll-v12-panel-head h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(1.125rem, 4.5vw, 1.5rem);
+  line-height: 1.25;
+  color: var(--rs-ink) !important;
+  overflow-wrap: break-word;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell .ll-v12-panel-head :is(.ll-v12-back, .ll-v12-home) {
+  min-width: 64px;
+  margin: 0;
+  padding-inline: 12px !important;
+  text-align: center;
+}
+.rs-workspace-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: -4px 0 16px;
+  padding: 0 2px 12px;
+  border-bottom: 1px solid #d6e0d5;
+  color: var(--rs-muted);
+}
+.rs-workspace-context span {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell .rs-workspace-context button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 12px !important;
+  font-size: .875rem !important;
+}
+html.rs-workspace-ready #rs-script-studio .rs-studio-title {
+  display: none;
+}
+
+/* Home: the active script, three equal actions, then the three main destinations. */
+.rs-workspace-home-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-dashboard .ll-v12-resume {
+  border-radius: 14px;
+  gap: 6px !important;
+  padding: 14px !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-dashboard .ll-v12-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-dashboard .ll-v12-tile:not([hidden]) {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px !important;
+  text-align: center;
+  grid-column: auto !important;
+}
+html.rs-workspace-ready #ll-v12-dashboard .ll-v12-icon {
+  display: none !important;
+}
+.rs-workspace-role {
+  margin: 2px 0 4px;
+  font-size: .9375rem;
+  line-height: 1.4;
+  color: var(--rs-muted);
+}
+.rs-workspace-empty {
+  padding: 18px;
+  border: 1px solid var(--rs-line);
+  border-radius: 14px;
+  background: #edf3e9;
+  color: var(--rs-ink);
+}
+.rs-workspace-empty h2 { margin-top: 0; font-size: 1.25rem; }
+
+/* Consistent pairs for tool choices and rows for related actions. */
+.rs-workspace-page, .rs-workspace-section { color: var(--rs-ink); font-size: 1rem; line-height: 1.5; }
+.rs-workspace-intro { margin: 0 0 16px; line-height: 1.5; color: var(--rs-muted); }
+.rs-workspace-section {
+  padding: 16px;
+  margin: 0 0 16px;
+  border: 1px solid #c7d5c5;
+  border-radius: 14px;
+  background: #f6f8f2;
+}
+.rs-workspace-section h3 { font-size: 1.125rem; margin: 0 0 14px; color: var(--rs-ink); }
+.rs-workspace-section p { margin: 8px 0; }
+.rs-workspace-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rs-workspace-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+#rsWorkspace-listen > .rs-workspace-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rs-workspace-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-grid, .rs-workspace-actions, .rs-workspace-tabs) > button {
+  width: 100%;
+  margin: 0;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-tile, #rsWorkspaceActivities > .ll-v12-tile):not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px !important;
+  min-height: 108px !important;
+  padding: 16px !important;
+  text-align: left;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-tile, #rsWorkspaceActivities > .ll-v12-tile) strong {
+  font-size: 1.125rem !important;
+  line-height: 1.3 !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-tile, .rs-feature-tile, .ll-v12-tile) small {
+  font-size: .875rem !important;
+  line-height: 1.45 !important;
+  color: var(--rs-muted) !important;
+  font-weight: 400;
+}
+html.rs-workspace-ready #rsWorkspaceActivities .ll-v12-icon { display: none !important; }
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-tile, .rs-feature-tile, .ll-v12-tile) strong {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell #rs-script-studio .rs-studio-features {
+  display: block !important;
+  padding: 0 !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell #rs-script-studio .rs-feature-tile:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px !important;
+  min-height: 76px !important;
+  padding: 14px !important;
+  text-align: center;
+}
+html.rs-workspace-ready #rs-script-studio .rs-feature-tile .ll-v12-icon { display: none !important; }
+.rs-workspace-prepare-group > p { color: var(--rs-muted); margin: 0 0 16px; line-height: 1.5; }
+.rs-workspace-file-actions { margin-top: 20px; padding: 14px; border: 1px solid #c7d5c5; border-radius: 14px; background: #f6f8f2; }
+.rs-workspace-file-actions summary { font-weight: 650; cursor: pointer; min-height: 28px; line-height: 1.5; }
+.rs-workspace-file-actions[open] summary { margin-bottom: 14px; }
+.rs-workspace-section > summary { font-weight: 650; cursor: pointer; }
+html.rs-workspace-ready body #setupScreen #ll-v12-shell #rsWorkspacePractice .ll-v12-tile:not([hidden]) {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px !important;
+  gap: 10px;
+  text-align: center;
+}
+html.rs-workspace-ready #rsWorkspacePractice .ll-v12-icon { display: none !important; }
+html.rs-workspace-ready #rsWorkspacePractice .ll-v12-tile strong { font-size: 1rem !important; }
+
+/* Overview cards share the same title-and-description layout on every page. */
+html.rs-workspace-ready body #setupScreen #ll-v12-shell button strong {
+  color: inherit !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.ll-settings-tile, .ll-voice-tile, .rs-technique-tile):not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px !important;
+  min-height: 112px !important;
+  padding: 16px !important;
+  text-align: left;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.ll-settings-tile, .ll-voice-tile, .rs-technique-tile) .ll-v12-icon {
+  display: none !important;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell #rsScenePartner:has(.rs-workspace-context:not([hidden])) .rs-partner-script {
+  display: none;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-file-actions, .rs-workspace-section) > summary {
+  color: var(--rs-ink) !important;
+}
+#rsWorkspace-learnLines .rs-workspace-actions:has(> button[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Rehearsal setup: full-width selectors with neatly paired secondary controls. */
+html.rs-workspace-ready #rsWorkspace-learnLines .settings-fields { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+html.rs-workspace-ready #rsWorkspace-learnLines .settings-buttons { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.rs-workspace-ready #rsWorkspace-learnLines .settings-buttons > label { grid-column: 1 / -1; }
+html.rs-workspace-ready body #setupScreen #ll-v12-shell #rsSectionOptions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px !important;
+  text-align: center;
+}
+html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(#rsStitchTile, #rsWorkspace-delivery .ll-rehearsal-tile):not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px !important;
+  width: 100%;
+  min-height: 88px !important;
+  text-align: left;
+}
+html.rs-workspace-ready :is(#rsStitchTile, #rsWorkspace-delivery .ll-rehearsal-tile) .ll-v12-icon { display: none !important; }
+.rs-workspace-summary { padding: 12px; border-radius: 10px; background: #e7f2e8; font-size: .9375rem; line-height: 1.5; }
+.rs-workspace-voice { color: var(--rs-ink); }
+
+/* Keep the in-rehearsal More menu's functional groups. */
+.rs-workspace-menu-group { display: grid; gap: 5px; padding: 7px 0; border-bottom: 1px solid #bbcebb; }
+.rs-workspace-menu-group:last-child { border-bottom: 0; }
+.rs-workspace-menu-label { font-size: .875rem; color: var(--rs-muted); padding: 2px 5px; }
+.rs-workspace-session-stops { display: grid; gap: 5px; }
+#llMoreMenu .rs-workspace-session-stops[hidden] { display: none !important; }
+
+@media (max-width: 480px) {
+  html.rs-workspace-ready body #setupScreen #ll-v12-shell .ll-v12-panel-head { gap: 8px; padding: 8px !important; }
+  html.rs-workspace-ready body #setupScreen #ll-v12-shell .ll-v12-panel-head :is(.ll-v12-back, .ll-v12-home) { min-width: 56px; padding-inline: 9px !important; }
+  .rs-workspace-grid { gap: 8px; }
+  .rs-workspace-section { padding: 12px; }
+  .rs-workspace-tabs { gap: 6px; }
+  html.rs-workspace-ready body #setupScreen #ll-v12-shell .rs-workspace-tabs button { padding: 10px 7px !important; font-size: .9375rem !important; }
+  html.rs-workspace-ready body #setupScreen #ll-v12-shell :is(.rs-workspace-tile, #rsWorkspaceActivities > .ll-v12-tile) { padding: 14px !important; min-height: 120px !important; }
+  html.rs-workspace-ready body #setupScreen #ll-v12-shell #rs-script-studio .rs-feature-tile { padding: 12px !important; }
+  html.rs-workspace-ready body #setupScreen #ll-v12-dashboard .ll-v12-tile { padding: 10px 7px !important; }
+  html.rs-workspace-ready body #setupScreen #ll-v12-dashboard .rs-workspace-home-actions button { padding: 10px 7px !important; }
+}
+@media (max-width: 340px) {
+  .rs-workspace-grid, .rs-workspace-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 739px) {
+  html.rs-workspace-ready #ll-v12-settings .ll-settings-tiles > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

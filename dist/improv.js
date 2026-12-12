@@ -315,11 +315,10 @@
     window.addEventListener('pagehide', () => { pause(); abortRecognition(); cancelRequest(); stopSpeech(); releaseWake(); });
     page.addEventListener('keydown', event => event.stopPropagation());
     function open() { quietOthers(); nav.open(); controls(); page.querySelector('h2').focus({ preventScroll: true }); }
-    for (const selector of ['#ll-v12-dashboard .ll-v12-tiles', '#ll-v12-learning .ll-rehearsal-tiles']) {
-      const root = document.querySelector(selector); if (!root) continue;
-      const homeTile = selector.includes('dashboard');
-      const tile = document.createElement('button'); tile.type = 'button'; tile.className = homeTile ? 'll-v12-tile' : 'll-v12-tile ll-rehearsal-tile';
-      tile.innerHTML = '<span class="ll-v12-icon" aria-hidden="true">🎭</span><strong>Improv Studio</strong>' + (homeTile ? '' : '<small>Surprise scenes or your own ideas</small>'); tile.onclick = open; root.append(tile);
+    const homeTiles = document.querySelector('#ll-v12-dashboard .ll-v12-tiles');
+    if (homeTiles) {
+      const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'll-v12-tile';
+      tile.innerHTML = '<span class="ll-v12-icon" aria-hidden="true">🎭</span><strong>Improv Studio</strong>'; tile.onclick = open; homeTiles.append(tile);
     }
     $('rsImprovMode').value = saved.mode === 'partner' ? 'partner' : 'solo';
     $('rsImprovTone').value = ['comic', 'naturalistic', 'dramatic'].includes(saved.tone) ? saved.tone : 'naturalistic';

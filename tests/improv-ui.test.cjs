@@ -62,7 +62,7 @@ function setup({ microphone = false, storageError = false } = {}) {
 }
 
 test('solo needs no script or API; timer, pause, background, reset and completion work', () => {
-  const h = setup({ storageError: true }); h.open(); assert.equal(h.homeTiles.children.length, 1); assert.equal(h.optionTiles.children.length, 1);
+  const h = setup({ storageError: true }); h.open(); assert.equal(h.homeTiles.children.length, 1); assert.equal(h.optionTiles.children.length, 0);
   h.click('Start'); assert.equal(h.el('Session').hidden, false); assert.equal(h.requests.length, 0);
   h.tick(10000); h.click('Pause'); h.tick(60000); assert.equal(h.el('Time').textContent, '2:50');
   h.click('Pause'); h.document.hidden = true; h.event('visibilitychange'); h.tick(60000); h.document.hidden = false;

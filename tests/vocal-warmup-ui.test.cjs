@@ -72,7 +72,7 @@ function setup({ script = null, speech = false, storageError = false } = {}) {
 
 test('a session works without a script, speech support or browser storage', () => {
   const h = setup({ storageError: true }); h.open();
-  assert.equal(h.homeTiles.children.length, 1); assert.equal(h.optionTiles.children.length, 1);
+  assert.equal(h.homeTiles.children.length, 1); assert.equal(h.optionTiles.children.length, 0);
   assert.equal(h.el('UseScript').disabled, true); assert.equal(h.el('VoiceField').hidden, true);
   h.click('Start'); assert.equal(h.el('Session').hidden, false); assert.equal(h.el('Remaining').textContent, '10:00');
   assert.equal(h.el('Speech').disabled, true); assert.equal(h.intervals.size, 1);

@@ -19,7 +19,7 @@
      <label class="rs-partner-field">Speaking pace<select id="rsPartnerRate"><option value="0.8">Slower · 0.8×</option><option value="1">Natural · 1×</option><option value="1.15">Brisk · 1.15×</option><option value="1.3">Faster · 1.3×</option></select></label>
      <label class="rs-partner-field">Pause between turns<select id="rsPartnerPause"><option value="400">Short · 0.4 seconds</option><option value="800">Natural · 0.8 seconds</option><option value="1200">Room to breathe · 1.2 seconds</option><option value="2000">Long · 2 seconds</option></select></label>
      <label class="rs-partner-check"><input id="rsPartnerHide" type="checkbox" checked> Hide my lines</label>
-     <p class="rs-partner-small">Character voices are set under Rehearsal Options, then Listen to script. Prepare AI audio there before choosing it here. Prompts use your device voice.</p>
+     <p class="rs-partner-small">Use Change voices / prepare audio to configure character voices. Prepare AI audio before choosing it here. Prompts use your device voice.</p>
     </div></details>
     <p id="rsPartnerSupport" class="rs-partner-small"></p>
     <p class="rs-partner-small">Your browser’s speech service may process microphone audio online. Rehearsal Studio does not save your microphone audio or recognised words.</p>

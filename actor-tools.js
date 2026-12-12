@@ -25,12 +25,12 @@ function init(){
   if(!Number.isFinite(days))return '';
   return days===0?'Audition today':days>0?`${days} ${days===1?'day':'days'} until your audition`:`Audition was ${-days} ${days===-1?'day':'days'} ago`;
  }
- function open(kind){
+ function open(kind,options={}){
   if(!api.current()||!cards.length){alert('Select an imported script first.');return;}
   if(kind==='section'){stopPlayback();}
   returnFocus=document.activeElement;tool=kind;editingId=api.current().id;body.replaceChildren();actions.replaceChildren();message.textContent='';
   $('rsActorScript').textContent=api.current().title;
-  $('rsActorBack').textContent=kind==='section'?'Back':'Back to Script Studio';
+  $('rsActorBack').textContent=kind==='section'?'Back':'Back to Prepare';
   $('rsActorTitle').textContent={audition:'Audition countdown',notebook:'Character notebook',section:'Practise a section'}[kind];
   if(kind==='audition'){
    const date=field('Audition date','date','rsAuditionDate');date.value=data().auditionDate||'';
@@ -54,10 +54,10 @@ function init(){
    const start=field('Starting card','select','rsSectionStart'),end=field('Ending card','select','rsSectionEnd');
    cards.forEach((c,i)=>{const label=`${i+1}. ${roleOf(c)}: ${c.line.slice(0,100)}`;option(start,i,label);option(end,i,label);});
    start.value=rehearsalSection?.start??order[pos]??0;end.value=rehearsalSection?.end??cards.length-1;
-   button('Start section',()=>{
+   button(options.onSelect?'Use section':'Start section',()=>{
     const a=Number(start.value),b=Number(end.value);if(a>b){message.textContent='The ending card must be at or after the starting card.';end.focus();return;}
     stopPlayback();rehearsalSection={start:a,end:b};viewMode='scene';practiceOnly=false;shuffled=false;$('shuffle').textContent='Shuffle: Off';
-    orderCards();persist();close();$('startRehearsalTop').click();render();
+    orderCards();persist();close();if(options.onSelect)options.onSelect();else $('startRehearsalTop').click();render();
    }).className='primary';
    if(rehearsalSection)button('Return to whole script',()=>{continueScript(false);close();});
   }

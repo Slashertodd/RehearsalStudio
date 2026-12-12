@@ -39,7 +39,6 @@
       button.onclick = open; parent.append(button);
     }
     tile(document.querySelector('#ll-v12-dashboard .ll-v12-tiles'), 'rsWarmupHomeTile', 'll-v12-tile');
-    tile(document.querySelector('#ll-v12-learning .ll-rehearsal-tiles'), 'rsWarmupOptionsTile', 'll-v12-tile ll-rehearsal-tile');
     const menu = $('llMoreMenu');
     if (menu) {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Vocal warm-up';
