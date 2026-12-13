@@ -85,7 +85,7 @@ function init() {
   function resetTimer() { stopInterval(); clock = null; plan = null; $('Session').hidden = true; $('Start').hidden = false; $('TimerStatus').textContent = ''; }
   function refreshContext() {
     stash(); cancel(); resetTimer(); $('AIResults').hidden = true; aiResult = null; stale = false;
-    const scriptMode = $('Source').value === 'script'; $('ScriptFields').hidden = !scriptMode; $('FreeFields').hidden = scriptMode; $('FourWs').disabled = !scriptMode;
+    const scriptMode = $('Source').value === 'script'; $('ScriptFields').hidden = !scriptMode; $('FreeFields').hidden = scriptMode; $('ScriptInfo').hidden = !scriptMode; $('FourWs').disabled = !scriptMode;
     source = null; sourceKey = ''; $('Preview').replaceChildren();
     try {
       source = readSource(); sourceKey = JSON.stringify([source.scriptId || 'standalone', source.character]);
@@ -234,6 +234,7 @@ function init() {
   $('Back').onclick = () => { stash(); cancel(); pause(); nav.back(); }; $('Home').onclick = () => { stash(); cancel(); pause(); nav.home(); };
   $('Source').onchange = refreshScript; $('Role').onchange = fillStarts; $('StartCard').onchange = refreshContext; $('Count').onchange = refreshContext;
   $('FreeRole').onchange = refreshContext; $('FreePassage').onchange = refreshContext;
+  $('FreeRole').oninput = refreshContext; $('FreePassage').oninput = refreshContext;
   for (const key of ['practice', 'workbook', 'coach']) $(key[0].toUpperCase() + key.slice(1) + 'Tab').onclick = () => selectTab(key);
   page.addEventListener('input', event => { if (event.target.matches('textarea,input')) { if (controller) cancel('Your notes changed. Generate scene ideas again when ready.'); if (['rsHagenFreeRole', 'rsHagenFreePassage'].includes(event.target.id)) { $('AIResults').hidden = true; aiResult = null; } } });
   document.addEventListener('rs-page-shown', event => { if (event.detail !== 'hagen') { stash(); cancel(); pause('Paused while you were away. Resume when ready.'); } });
